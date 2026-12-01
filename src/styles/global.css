@@ -419,15 +419,16 @@ p:last-child {
 }
 
 .site-header__inner {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   gap: 20px;
   width: 100%;
   padding-inline: clamp(16px, 3vw, 32px);
 }
 
 .site-header__brand {
+  justify-self: start;
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
@@ -440,9 +441,14 @@ p:last-child {
 }
 
 .site-header__nav {
+  justify-self: center;
   display: flex;
   align-items: center;
   gap: clamp(18px, 2.5vw, 36px);
+}
+
+.site-header__inner > :last-child {
+  justify-self: end;
 }
 
 .site-header__link {
@@ -487,6 +493,10 @@ p:last-child {
 }
 
 @media (max-width: 1023px) {
+  .site-header__inner {
+    display: flex;
+    justify-content: space-between;
+  }
   .site-header__nav,
   .site-header__desktop-cta {
     display: none;
@@ -1172,24 +1182,44 @@ p:last-child {
 
 .process-progress-bar {
   position: relative;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.process-progress-bar::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
   height: 2px;
+  margin-top: -1px;
   background: var(--line-light);
-  margin-bottom: 36px;
+  z-index: 0;
 }
 
 .process-progress-fill {
   position: absolute;
-  inset: 0;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
   background: var(--amber);
   transform-origin: left center;
   transform: scaleX(0);
+  z-index: 1;
 }
 
 .process-dots {
   position: relative;
+  z-index: 2;
+  width: 100%;
   display: flex;
   justify-content: space-between;
-  margin-top: -7px;
+  align-items: center;
 }
 
 .process-dot {
@@ -1208,8 +1238,10 @@ p:last-child {
 
 .process-carton-travel {
   position: absolute;
-  top: -17px;
+  top: 50%;
   left: 0;
+  margin-top: -17px;
+  z-index: 3;
   width: 34px;
   height: 34px;
   border-radius: 10px;
