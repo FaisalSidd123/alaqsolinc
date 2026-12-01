@@ -2,10 +2,44 @@ import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import pagesData from '../content/pages.json';
 import siteConfig from '../content/site.json';
-import { BarcodeGraphic, CartonIcon, CheckIcon, ProofIcon } from '../components/Icons';
+import { BarcodeGraphic, CartonIcon, CheckIcon, DockBarIcon, ProofIcon } from '../components/Icons';
 import { ResponsivePicture } from '../components/ResponsivePicture';
 import { SeoHead } from '../components/SeoHead';
 import { attachMagneticEffect, loadGsap, prefersReducedMotion } from '../utils/motion';
+
+const DOCK_ITEMS = [
+  {
+    icon: 'channels',
+    title: 'Authorized channels only',
+    sub: 'Sourced from brands and their distributors'
+  },
+  {
+    icon: 'map',
+    title: 'MAP-compliant pricing',
+    sub: 'Your pricing policy on every listing'
+  },
+  {
+    icon: 'marketplaces',
+    title: 'Amazon.com and Amazon.ca',
+    sub: 'Selling across the US and Canada'
+  },
+  {
+    icon: 'fba',
+    title: 'Amazon FBA',
+    sub: 'Inventory stored in Amazon fulfillment centres'
+  }
+];
+
+function getFrameClipInset(frameEl, heroEl) {
+  if (!frameEl || !heroEl) return 'inset(12% 5% 18% 58% round 20px)';
+  const fr = frameEl.getBoundingClientRect();
+  const hr = heroEl.getBoundingClientRect();
+  const top = Math.max(0, fr.top - hr.top);
+  const left = Math.max(0, fr.left - hr.left);
+  const right = Math.max(0, hr.right - fr.right);
+  const bottom = Math.max(0, hr.bottom - fr.bottom);
+  return `inset(${top.toFixed(1)}px ${right.toFixed(1)}px ${bottom.toFixed(1)}px ${left.toFixed(1)}px round 20px)`;
+}
 
 export function HomePage({ loaderDone }) {
   const content = pagesData.home;
@@ -26,6 +60,7 @@ export function HomePage({ loaderDone }) {
     if (!loaderDone) return;
     let ctx;
     let cancelled = false;
+    let cleanupParallax = () => {};
 
     const setup = async () => {
       await document.fonts?.ready;
@@ -34,44 +69,76 @@ export function HomePage({ loaderDone }) {
 
       const reduced = prefersReducedMotion();
       const isDesktop = window.matchMedia('(min-width: 1024px)').matches;
+      const isWideAmbient = window.matchMedia('(min-width: 640px)').matches;
+      const isFinePointer = window.matchMedia('(pointer: fine)').matches;
 
       ctx = gsap.context(() => {
         // ---------------------------------------------
         // 7.1 HERO LOAD ANIMATION
         // ---------------------------------------------
+        const heroPin = rootRef.current.querySelector('.hero-pin-section');
+        const heroBgBase = rootRef.current.querySelector('.hero-bg-base');
+        const heroLights = rootRef.current.querySelector('.hero-bg-lights');
+        const heroShafts = rootRef.current.querySelector('.hero-bg-shafts');
+        const heroSvg = rootRef.current.querySelector('.hero-bg-svg');
+        const perspLines = gsap.utils.toArray('.persp-line');
+        const floorLane = rootRef.current.querySelector('.hero-floor-lane');
+        const cornerTicks = gsap.utils.toArray('.hero-corner-tick');
+        const dockBar = rootRef.current.querySelector('.hero-dock-bar');
+        const dockDividers = gsap.utils.toArray('.hero-dock-divider');
+        const dockItems = gsap.utils.toArray('.hero-dock-item-inner');
+
         const heroH1 = rootRef.current.querySelector('.hero-h1');
         const heroLead = rootRef.current.querySelector('.hero-lead');
         const heroBtns = rootRef.current.querySelector('.hero-btns');
-        const heroFacts = rootRef.current.querySelector('.hero-facts');
         const heroFrame = rootRef.current.querySelector('.hero-frame-wrap');
+        const heroFrameParallax = rootRef.current.querySelector('.hero-frame-parallax');
+        const heroLabelParallax = rootRef.current.querySelector('.hero-label-parallax');
         const heroLabel = rootRef.current.querySelector('.hero-label-card');
         const heroScan = rootRef.current.querySelector('.hero-label-card__scan');
         const labelRows = rootRef.current.querySelectorAll('.hero-label-card__row');
 
         if (reduced) {
           gsap.fromTo(
-            [heroH1, heroLead, heroBtns, heroFacts, heroFrame, heroLabel],
+            [heroH1, heroLead, heroBtns, heroFrame, heroLabel, dockBar],
             { opacity: 0 },
-            { opacity: 1, duration: 0.5, stagger: 0.06, ease: 'power2.out' }
+            { opacity: 1, duration: 0.5, stagger: 0.05, ease: 'power2.out' }
           );
         } else {
+          // Prepare stroke-dashoffset on perspective lines so they draw outward from vanishing point
+          perspLines.forEach((line) => {
+            const len = line.getTotalLength ? line.getTotalLength() : 900;
+            gsap.set(line, { strokeDasharray: len, strokeDashoffset: len });
+          });
+
           const splitH1 = new SplitText(heroH1, { type: 'lines', mask: 'lines' });
           const loadTl = gsap.timeline();
 
           loadTl
+            .from([heroBgBase, heroLights, heroShafts], {
+              opacity: 0,
+              duration: 0.8,
+              ease: 'power2.out'
+            }, 0)
+            .to(perspLines, {
+              strokeDashoffset: 0,
+              duration: 1.2,
+              stagger: 0.04,
+              ease: 'power2.out'
+            }, 0.08)
             .from(splitH1.lines, {
               yPercent: 110,
               duration: 0.85,
               stagger: 0.09,
               ease: 'power3.out'
-            })
-            .from([heroLead, heroBtns, heroFacts], {
+            }, 0.05)
+            .from([heroLead, heroBtns], {
               y: 32,
               opacity: 0,
               duration: 0.75,
               stagger: 0.08,
               ease: 'power3.out'
-            }, 0.22)
+            }, 0.25)
             .from(heroFrame, {
               clipPath: 'inset(100% 0 0 0)',
               duration: 0.95,
@@ -82,6 +149,13 @@ export function HomePage({ loaderDone }) {
               duration: 1.15,
               ease: 'expo.out'
             }, 0.15)
+            .from(cornerTicks, {
+              scale: 0.4,
+              opacity: 0,
+              duration: 0.28,
+              stagger: 0.04,
+              ease: 'power2.out'
+            }, 0.92)
             .from(heroLabel, {
               x: -64,
               rotation: -4,
@@ -92,7 +166,7 @@ export function HomePage({ loaderDone }) {
             .fromTo(
               heroScan,
               { opacity: 0.95, y: 0 },
-              { opacity: 0, y: 220, duration: 0.75, ease: 'power2.inOut' },
+              { opacity: 0, y: 210, duration: 0.75, ease: 'power2.inOut' },
               0.68
             )
             .from(labelRows, {
@@ -101,14 +175,75 @@ export function HomePage({ loaderDone }) {
               stagger: 0.07,
               duration: 0.35,
               ease: 'power2.out'
-            }, 0.68);
+            }, 0.68)
+            .from(dockDividers, {
+              scaleY: 0,
+              duration: 0.45,
+              stagger: 0.06,
+              ease: 'power2.out'
+            }, 0.48)
+            .from(dockItems, {
+              y: 16,
+              opacity: 0,
+              duration: 0.55,
+              stagger: 0.08,
+              ease: 'power3.out'
+            }, 0.6);
+
+          // Ambient subtle motion (>= 640px only)
+          if (isWideAmbient) {
+            if (floorLane) {
+              gsap.fromTo(
+                floorLane,
+                { strokeDashoffset: 26 },
+                { strokeDashoffset: 0, duration: 8, repeat: -1, ease: 'none' }
+              );
+            }
+            const coolLight = rootRef.current.querySelector('.hero-light-cool');
+            if (coolLight) {
+              gsap.to(coolLight, {
+                opacity: 0.96,
+                duration: 5,
+                yoyo: true,
+                repeat: -1,
+                ease: 'sine.inOut'
+              });
+            }
+          }
+
+          // Pointer parallax on fine pointer desktop (>= 640px)
+          if (isWideAmbient && isFinePointer) {
+            const coolLight = rootRef.current.querySelector('.hero-light-cool');
+            const qSvgX = gsap.quickTo(heroSvg, 'x', { duration: 0.6, ease: 'power2.out' });
+            const qSvgY = gsap.quickTo(heroSvg, 'y', { duration: 0.6, ease: 'power2.out' });
+            const qLightX = gsap.quickTo(coolLight, 'x', { duration: 0.6, ease: 'power2.out' });
+            const qLightY = gsap.quickTo(coolLight, 'y', { duration: 0.6, ease: 'power2.out' });
+            const qFrameX = gsap.quickTo(heroFrameParallax, 'x', { duration: 0.6, ease: 'power2.out' });
+            const qFrameY = gsap.quickTo(heroFrameParallax, 'y', { duration: 0.6, ease: 'power2.out' });
+            const qLabelX = gsap.quickTo(heroLabelParallax, 'x', { duration: 0.6, ease: 'power2.out' });
+            const qLabelY = gsap.quickTo(heroLabelParallax, 'y', { duration: 0.6, ease: 'power2.out' });
+
+            const onPointerMove = (e) => {
+              const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+              const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+              qSvgX(-nx * 6);
+              qSvgY(-ny * 6);
+              qLightX(-nx * 10);
+              qLightY(-ny * 10);
+              qFrameX(-nx * 4);
+              qFrameY(-ny * 4);
+              qLabelX(-nx * 10);
+              qLabelY(-ny * 10);
+            };
+            heroPin.addEventListener('pointermove', onPointerMove);
+            cleanupParallax = () => heroPin.removeEventListener('pointermove', onPointerMove);
+          }
         }
 
         // ---------------------------------------------
         // 7.1 HERO SCROLL PIN: APERTURE ZOOM (Desktop)
         // ---------------------------------------------
         if (!reduced && isDesktop) {
-          const heroPin = rootRef.current.querySelector('.hero-pin-section');
           const heroLeft = rootRef.current.querySelector('.hero-left');
           const fsLayer = rootRef.current.querySelector('.hero-fullscreen-layer');
           const fsInner = fsLayer.querySelector('.hero-frame-layers');
@@ -125,18 +260,30 @@ export function HomePage({ loaderDone }) {
               scrub: 0.7,
               pin: true,
               anticipatePin: 1,
+              invalidateOnRefresh: true,
               markers: false
             }
           });
 
-          // Cross-fade into full-bleed aperture expansion from right column coords
+          // Background & dock bar fade out during early scroll, then existing aperture zoom
           scrollTl
+            .to(dockBar, { y: 24, opacity: 0, duration: 0.15, ease: 'none' }, 0)
+            .to([heroSvg, floorLane, ...cornerTicks], { opacity: 0, duration: 0.25, ease: 'none' }, 0)
+            .to([heroLights, heroShafts], { opacity: 0, duration: 0.4, ease: 'none' }, 0)
             .to([heroLeft, fbaChip], { x: -80, opacity: 0, duration: 0.25, ease: 'none' }, 0)
-            .to(heroFrame, { opacity: 0, duration: 0.15, ease: 'none' }, 0.08)
+            .to(heroFrame, { opacity: 0, duration: 0.14, ease: 'none' }, 0.08)
             .fromTo(
               fsLayer,
-              { opacity: 0, clipPath: 'inset(12% 5% 14% 50% round 20px)' },
-              { opacity: 1, clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 0.42, ease: 'none' },
+              {
+                opacity: 0,
+                clipPath: () => getFrameClipInset(heroFrame, heroPin)
+              },
+              {
+                opacity: 1,
+                clipPath: 'inset(0% 0% 0% 0% round 0px)',
+                duration: 0.42,
+                ease: 'none'
+              },
               0.05
             )
             .to(fsInner, { scale: 1.45, duration: 0.45, ease: 'none' }, 0.12)
@@ -159,7 +306,7 @@ export function HomePage({ loaderDone }) {
             .fromTo(
               heroScan,
               { opacity: 1, y: 0 },
-              { opacity: 0, y: 230, duration: 0.22, ease: 'none' },
+              { opacity: 0, y: 210, duration: 0.22, ease: 'none' },
               0.72
             )
             .to(zoomCaption, { opacity: 1, y: -12, duration: 0.2, ease: 'none' }, 0.76);
@@ -463,6 +610,7 @@ export function HomePage({ loaderDone }) {
 
     return () => {
       cancelled = true;
+      cleanupParallax();
       window.removeEventListener('load', onLoadRefresh);
       ctx?.revert();
     };
@@ -479,7 +627,102 @@ export function HomePage({ loaderDone }) {
 
       {/* 7.1 HERO: APERTURE ZOOM */}
       <section className="hero-pin-section surface-midnight" aria-label="Introduction">
-        <div className="floor-grid-bg" />
+        {/* Background Layer 1: Base Gradient */}
+        <div className="hero-bg-layer hero-bg-base" aria-hidden="true" />
+
+        {/* Background Layer 2: Overhead Cool Light + Warm Button Light */}
+        <div className="hero-bg-layer hero-bg-lights" aria-hidden="true">
+          <div className="hero-light-cool" />
+          <div className="hero-light-warm" />
+        </div>
+
+        {/* Background Layer 3: Wide Diagonal Skylight Shafts */}
+        <div className="hero-bg-layer hero-bg-shafts" aria-hidden="true">
+          <div className="hero-shaft hero-shaft--1" />
+          <div className="hero-shaft hero-shaft--2" />
+          <div className="hero-shaft hero-shaft--3" />
+        </div>
+
+        {/* Background Layer 4 & 5: Perspective Warehouse Line Drawing + Floor Lane */}
+        <svg
+          className="hero-bg-layer hero-bg-svg"
+          viewBox="0 0 1440 900"
+          preserveAspectRatio="xMidYMid slice"
+          fill="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <radialGradient id="persp-mask-grad" cx="76%" cy="54%" r="68%">
+              <stop offset="0%" stopColor="white" stopOpacity="0.95" />
+              <stop offset="44%" stopColor="white" stopOpacity="0.14" />
+              <stop offset="82%" stopColor="white" stopOpacity="0.16" />
+              <stop offset="100%" stopColor="white" stopOpacity="0.72" />
+            </radialGradient>
+            <mask id="hero-persp-mask">
+              <rect width="1440" height="900" fill="url(#persp-mask-grad)" />
+              <rect x="0" y="0" width="95" height="900" fill="white" fillOpacity="0.45" />
+            </mask>
+          </defs>
+
+          <g mask="url(#hero-persp-mask)">
+            {/* Floor lines radiating from vanishing point (1080, 484) to bottom edge */}
+            <g stroke="rgba(255,255,255,0.07)" strokeWidth="1">
+              <line className="persp-line" x1="1080" y1="484" x2="-80" y2="900" />
+              <line className="persp-line" x1="1080" y1="484" x2="180" y2="900" />
+              <line className="persp-line" x1="1080" y1="484" x2="460" y2="900" />
+              <line className="persp-line" x1="1080" y1="484" x2="740" y2="900" />
+              <line className="persp-line" x1="1080" y1="484" x2="990" y2="900" />
+              <line className="persp-line" x1="1080" y1="484" x2="1220" y2="900" />
+              <line className="persp-line" x1="1080" y1="484" x2="1460" y2="900" />
+            </g>
+
+            {/* Ceiling lines radiating to top edge */}
+            <g className="hero-ceiling-lines" stroke="rgba(255,255,255,0.06)" strokeWidth="1">
+              <line className="persp-line" x1="1080" y1="484" x2="220" y2="0" />
+              <line className="persp-line" x1="1080" y1="484" x2="580" y2="0" />
+              <line className="persp-line" x1="1080" y1="484" x2="920" y2="0" />
+              <line className="persp-line" x1="1080" y1="484" x2="1320" y2="0" />
+            </g>
+
+            {/* Left half racking uprights & beams converging onto vanishing point */}
+            <g className="hero-racking-left" stroke="rgba(255,255,255,0.05)" strokeWidth="1">
+              <line className="persp-line" x1="1080" y1="484" x2="0" y2="110" />
+              <line className="persp-line" x1="1080" y1="484" x2="0" y2="270" />
+              <line className="persp-line" x1="1080" y1="484" x2="0" y2="430" />
+              <line className="persp-line" x1="1080" y1="484" x2="0" y2="620" />
+              <line className="persp-line" x1="68" y1="133" x2="68" y2="611" />
+              <line className="persp-line" x1="230" y1="189" x2="230" y2="591" />
+              <line className="persp-line" x1="408" y1="251" x2="408" y2="568" />
+              <line className="persp-line" x1="572" y1="308" x2="572" y2="548" />
+              <line className="persp-line" x1="712" y1="356" x2="712" y2="530" />
+              <line className="persp-line" x1="828" y1="397" x2="828" y2="516" />
+            </g>
+          </g>
+
+          {/* Floor lane safety tape line */}
+          <line
+            className="hero-floor-lane"
+            x1="972"
+            y1="752"
+            x2="906"
+            y2="900"
+            stroke="#F2A531"
+            strokeOpacity="0.35"
+            strokeWidth="2"
+            strokeDasharray="14 12"
+          />
+        </svg>
+
+        {/* Background Layer 6: Fine SVG Grain (stops gradient banding) */}
+        <svg className="hero-bg-layer hero-bg-grain" width="100%" height="100%" aria-hidden="true">
+          <filter id="hero-noise-filter">
+            <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" />
+          </filter>
+          <rect width="100%" height="100%" filter="url(#hero-noise-filter)" />
+        </svg>
+
+        {/* Background Layer 7: Vignette */}
+        <div className="hero-bg-layer hero-bg-vignette" aria-hidden="true" />
 
         {/* Fullscreen expansion layer for desktop scroll zoom */}
         <div className="hero-fullscreen-layer" aria-hidden="true">
@@ -505,7 +748,9 @@ export function HomePage({ loaderDone }) {
           <div className="container">
             <div className="hero-grid">
               <div className="hero-left">
-                <h1 className="hero-h1">{content.hero.headline}</h1>
+                <h1 className="hero-h1">
+                  Your authorized<br className="desktop-br" /> Amazon retail partner
+                </h1>
                 <p className="lead hero-lead">{content.hero.subhead}</p>
 
                 <div className="btn-group hero-btns">
@@ -520,52 +765,70 @@ export function HomePage({ loaderDone }) {
                     {content.hero.secondaryCta.label}
                   </a>
                 </div>
-
-                <ul className="hero-facts">
-                  {content.hero.facts.map((fact) => (
-                    <li key={fact}>
-                      <CheckIcon size={16} />
-                      <span>{fact}</span>
-                    </li>
-                  ))}
-                </ul>
               </div>
 
               <div className="hero-right">
-                <div className="hero-frame-wrap">
-                  <ResponsivePicture
-                    base={content.hero.images.wide.base}
-                    alt={content.hero.images.wide.alt}
-                    eager
-                    sizes="(max-width: 1023px) 100vw, 48vw"
-                    className="hero-frame-layer"
-                  />
-                  <div className="hero-fba-chip">
-                    <CartonIcon size={15} />
-                    <span>{content.hero.fbaChip}</span>
+                <div className="hero-frame-parallax">
+                  <span className="hero-corner-tick hero-corner-tick--tl" aria-hidden="true" />
+                  <span className="hero-corner-tick hero-corner-tick--tr" aria-hidden="true" />
+                  <span className="hero-corner-tick hero-corner-tick--bl" aria-hidden="true" />
+                  <span className="hero-corner-tick hero-corner-tick--br" aria-hidden="true" />
+
+                  <div className="hero-frame-wrap">
+                    <ResponsivePicture
+                      base={content.hero.images.wide.base}
+                      alt={content.hero.images.wide.alt}
+                      eager
+                      sizes="(max-width: 1023px) 100vw, 42vw"
+                      className="hero-frame-layer"
+                    />
+                    <div className="hero-fba-chip">
+                      <CartonIcon size={15} />
+                      <span>{content.hero.fbaChip}</span>
+                    </div>
                   </div>
                 </div>
 
-                {/* Floating Shipping Label Card */}
-                <div className="hero-label-card">
-                  <div className="hero-label-card__scan" aria-hidden="true" />
-                  <div className="hero-label-card__head">
-                    <img src="/brand/logo-navy.svg" alt="Alaq Solution" style={{ height: '30px', width: 'auto' }} />
-                    <BarcodeGraphic />
+                {/* Floating Shipping Label Card overlapping frame + dock bar */}
+                <div className="hero-label-parallax">
+                  <div className="hero-label-card">
+                    <div className="hero-label-card__scan" aria-hidden="true" />
+                    <div className="hero-label-card__head">
+                      <img src="/brand/logo-navy.svg" alt="Alaq Solution" style={{ height: '30px', width: 'auto' }} />
+                      <BarcodeGraphic />
+                    </div>
+                    <ul className="hero-label-card__rows">
+                      {content.hero.shippingLabel.fields.map((f) => (
+                        <li key={f.label} className="hero-label-card__row">
+                          <span style={{ color: 'var(--verified-green)', display: 'inline-flex' }}>
+                            <CheckIcon size={15} />
+                          </span>
+                          <span className="hero-label-card__key">{f.label}:</span>
+                          <span className="hero-label-card__val">{f.value}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <ul className="hero-label-card__rows">
-                    {content.hero.shippingLabel.fields.map((f) => (
-                      <li key={f.label} className="hero-label-card__row">
-                        <span style={{ color: 'var(--verified-green)', display: 'inline-flex' }}>
-                          <CheckIcon size={15} />
-                        </span>
-                        <span className="hero-label-card__key">{f.label}:</span>
-                        <span className="hero-label-card__val">{f.value}</span>
-                      </li>
-                    ))}
-                  </ul>
                 </div>
               </div>
+            </div>
+
+            {/* Bottom Anchored Dock Bar */}
+            <div className="hero-dock-bar" aria-label="Wholesale partnership pillars">
+              {DOCK_ITEMS.map((item) => (
+                <div key={item.title} className="hero-dock-item">
+                  <span className="hero-dock-divider" aria-hidden="true" />
+                  <div className="hero-dock-item-inner" style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
+                    <span className="hero-dock-icon">
+                      <DockBarIcon name={item.icon} size={20} />
+                    </span>
+                    <div>
+                      <div className="hero-dock-title">{item.title}</div>
+                      <div className="hero-dock-sub">{item.sub}</div>
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>

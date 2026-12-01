@@ -1,11 +1,14 @@
 import {
+  BadgeCheck,
   Check,
   Copy,
   FileBarChart2,
+  Globe,
   Handshake,
   Lock,
   Menu,
   Package,
+  PackageCheck,
   ShieldCheck,
   X
 } from 'lucide-react';
@@ -38,6 +41,13 @@ export function ProofIcon({ name, size = 20 }) {
   if (name === 'handshake') return <Handshake size={size} strokeWidth={1.5} aria-hidden="true" />;
   if (name === 'file-chart') return <FileBarChart2 size={size} strokeWidth={1.5} aria-hidden="true" />;
   return <ShieldCheck size={size} strokeWidth={1.5} aria-hidden="true" />;
+}
+
+export function DockBarIcon({ name, size = 20 }) {
+  if (name === 'channels') return <ShieldCheck size={size} strokeWidth={1.5} aria-hidden="true" />;
+  if (name === 'map') return <BadgeCheck size={size} strokeWidth={1.5} aria-hidden="true" />;
+  if (name === 'marketplaces') return <Globe size={size} strokeWidth={1.5} aria-hidden="true" />;
+  return <PackageCheck size={size} strokeWidth={1.5} aria-hidden="true" />;
 }
 
 export function BarcodeGraphic() {
