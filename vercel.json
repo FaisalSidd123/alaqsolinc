@@ -1,0 +1,37 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.alaqsolutioninc.com" }],
+      "destination": "https://alaqsolutioninc.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "alaqsolutionhq.com" }],
+      "destination": "https://alaqsolutioninc.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.alaqsolutionhq.com" }],
+      "destination": "https://alaqsolutioninc.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "tryalaqsolution.com" }],
+      "destination": "https://alaqsolutioninc.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.tryalaqsolution.com" }],
+      "destination": "https://alaqsolutioninc.com/:path*",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    { "source": "/((?!brand/|images/|fonts/|company-profile\\.pdf|favicon\\.|apple-touch-icon\\.png|og-image\\.jpg|robots\\.txt|sitemap\\.xml).*)", "destination": "/index.html" }
+  ]
+}

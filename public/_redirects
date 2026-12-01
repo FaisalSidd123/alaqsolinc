@@ -1,0 +1,13 @@
+# Redirect secondary sending domains and www to root HTTPS domain
+https://www.alaqsolutioninc.com/* https://alaqsolutioninc.com/:splat 301!
+http://alaqsolutioninc.com/* https://alaqsolutioninc.com/:splat 301!
+http://www.alaqsolutioninc.com/* https://alaqsolutioninc.com/:splat 301!
+https://alaqsolutionhq.com/* https://alaqsolutioninc.com/:splat 301!
+https://www.alaqsolutionhq.com/* https://alaqsolutioninc.com/:splat 301!
+http://alaqsolutionhq.com/* https://alaqsolutioninc.com/:splat 301!
+https://tryalaqsolution.com/* https://alaqsolutioninc.com/:splat 301!
+https://www.tryalaqsolution.com/* https://alaqsolutioninc.com/:splat 301!
+http://tryalaqsolution.com/* https://alaqsolutioninc.com/:splat 301!
+
+# SPA fallback
+/* /index.html 200

@@ -1,0 +1,165 @@
+{
+  "brandProtection": {
+    "seo": {
+      "title": "Brand Protection & MAP Policy — Alaq Solution Inc.",
+      "description": "Alaq Solution Inc.'s binding standards for Minimum Advertised Price (MAP) compliance, authorized sourcing, invoice custody, and marketplace restriction."
+    },
+    "title": "Brand Protection & MAP Policy",
+    "lastUpdated": "[Month Day, Year]",
+    "reviewNotice": "",
+    "intro": "Alaq Solution Inc. operates on a single principle: a wholesale partnership only endures when the brand's retail pricing, catalog accuracy and channel reputation remain intact. This policy documents our operational commitments to every brand owner and authorized distributor we purchase from.",
+    "sections": [
+      {
+        "id": "authorized-sourcing",
+        "heading": "1. Authorized channel sourcing",
+        "paragraphs": [
+          "Alaq Solution Inc. purchases inventory solely from brand owners, manufacturers and their explicitly authorized wholesale distributors. We do not source retail arbitrage, liquidation stock, shelf pulls, returned goods or unverified third-party broker lots.",
+          "Every product offered by Alaq Solution Inc. is brand new, factory-sealed and shipped in its original manufacturer packaging."
+        ]
+      },
+      {
+        "id": "invoice-custody",
+        "heading": "2. Complete invoice chain of custody",
+        "paragraphs": [
+          "We maintain itemized commercial invoices for every unit purchased, linking supplier legal name, purchase order number, SKU/UPC, quantity and ship-to location.",
+          "Upon written request from an authorized brand representative or marketplace compliance team, we promptly supply redacted or full invoice records verifying authentic sourcing."
+        ]
+      },
+      {
+        "id": "map-compliance",
+        "heading": "3. Minimum Advertised Price (MAP) compliance",
+        "paragraphs": [
+          "Where a brand maintains a Minimum Advertised Price or unilateral pricing policy, Alaq Solution Inc. adheres strictly to the published floor price across all active listings at all times.",
+          "Our repricing tools enforce hard price floors aligned with each brand's active MAP schedule so automated marketplace competition never pushes an offer below your permitted threshold. Temporary promotional pricing is applied only during dates and terms confirmed in writing by the brand."
+        ]
+      },
+      {
+        "id": "approved-marketplaces",
+        "heading": "4. Approved marketplace restriction",
+        "paragraphs": [
+          "We sell exclusively on the storefronts approved in writing by the brand—primarily Amazon.com (United States) and Amazon.ca (Canada). We do not list partner inventory on unauthorized secondary marketplaces, discount flash-sale sites or export regions excluded by our supplier agreement."
+        ]
+      },
+      {
+        "id": "packaging-integrity",
+        "heading": "5. No unauthorized repackaging or bundling",
+        "paragraphs": [
+          "We never open, alter, relabel (beyond required FBA unit/carton barcode labels placed over outer poly or master packaging per marketplace specifications), or combine single units into unauthorized multipacks or bundles without explicit written approval from the brand owner."
+        ]
+      },
+      {
+        "id": "reporting-concerns",
+        "heading": "6. Raising a compliance concern",
+        "paragraphs": [
+          "If a brand owner or distributor has a question regarding any listing, pricing anomaly, catalog attribute or authorized seller status, contact partners@alaqsolutioninc.com with the ASIN or SKU reference. Our compliance team responds within [1 business day] and resolves verified discrepancies immediately."
+        ]
+      }
+    ]
+  },
+  "privacy": {
+    "seo": {
+      "title": "Privacy Policy — Alaq Solution Inc.",
+      "description": "Privacy Policy for alaqsolutioninc.com covering Canadian PIPEDA and US privacy requirements, form submissions, and analytics cookies."
+    },
+    "title": "Privacy Policy",
+    "lastUpdated": "[Month Day, Year]",
+    "reviewNotice": "[Review with legal counsel before launch]",
+    "intro": "Alaq Solution Inc. (\"we\", \"us\", \"our\") respects the privacy of business contacts who visit alaqsolutioninc.com or submit wholesale partnership inquiries. This Privacy Policy explains what information we collect, how we use it and how you may exercise your rights under Canada's Personal Information Protection and Electronic Documents Act (PIPEDA) and applicable United States privacy laws.",
+    "sections": [
+      {
+        "id": "information-collected",
+        "heading": "1. Information we collect",
+        "paragraphs": [
+          "When you complete the Become a Brand Partner form or the Wholesale Partner Information (/suppliers) form, we collect the business contact details you provide: company name, contact name, job title, work email address, telephone number, website URL, brand or product category notes, MAP status and any message you write.",
+          "For visitors arriving through wholesale outreach links on /suppliers, we record campaign attribution parameters (utm_source, utm_medium, utm_campaign) alongside your form submission so our purchasing team understands which correspondence prompted your inquiry.",
+          "If you consent to optional analytics cookies, Google Analytics 4 (GA4) collects pseudonymous usage data such as pages visited, referral source and browser viewport dimensions."
+        ]
+      },
+      {
+        "id": "how-we-use",
+        "heading": "2. How we use your information",
+        "paragraphs": [
+          "We use submitted information solely to evaluate potential wholesale partnerships, verify supplier credentials, respond to your inquiry, prepare onboarding or credit documentation and communicate regarding active brand accounts.",
+          "We do not sell, rent or trade contact information to data brokers or third-party marketing lists."
+        ]
+      },
+      {
+        "id": "cookies-consent",
+        "heading": "3. Cookies and Google Consent Mode",
+        "paragraphs": [
+          "Essential storage (such as sessionStorage to prevent replaying the site intro animation during your visit and localStorage to remember your cookie choice) is strictly necessary for site operation.",
+          "Analytics cookies are disabled by default under GA4 Consent Mode v2 until you click Accept or enable Analytics in the Cookie Settings bar. You can change or withdraw consent at any time using the Cookie Settings link in the footer."
+        ]
+      },
+      {
+        "id": "third-party-processors",
+        "heading": "4. Third-party service providers",
+        "paragraphs": [
+          "Embedded scheduling (Calendly) and interactive maps (Google Maps) load only when you explicitly click to open them. Form spam protection (Cloudflare Turnstile or reCAPTCHA) and transactional email delivery are processed solely to verify genuine inquiries and route messages to partners@alaqsolutioninc.com."
+        ]
+      },
+      {
+        "id": "retention-security",
+        "heading": "5. Data retention and safeguards",
+        "paragraphs": [
+          "We retain business inquiry records only as long as necessary to evaluate or maintain a wholesale relationship and meet Canadian commercial record-keeping obligations. All site traffic is encrypted via HTTPS/TLS."
+        ]
+      },
+      {
+        "id": "privacy-requests",
+        "heading": "6. Access, correction and deletion requests",
+        "paragraphs": [
+          "Under PIPEDA and applicable US state privacy statutes, you may request access to, correction of or deletion of personal information held by Alaq Solution Inc. Send privacy requests to partners@alaqsolutioninc.com with the subject line \"Privacy Request\" or write to us at [Registered Address]."
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "seo": {
+      "title": "Terms of Use — Alaq Solution Inc.",
+      "description": "Terms governing access to alaqsolutioninc.com, informational materials, and wholesale inquiry submissions."
+    },
+    "title": "Terms of Use",
+    "lastUpdated": "[Month Day, Year]",
+    "reviewNotice": "[Review with legal counsel before launch]",
+    "intro": "By accessing alaqsolutioninc.com, you agree to the following terms governing use of this website and its informational materials.",
+    "sections": [
+      {
+        "id": "informational-purpose",
+        "heading": "1. B2B informational purpose",
+        "paragraphs": [
+          "This website provides corporate and operational information for brand owners, manufacturers and authorized distributors evaluating Alaq Solution Inc. as a wholesale retail partner. Nothing on this site constitutes a binding purchase order, credit agreement or consumer retail offer."
+        ]
+      },
+      {
+        "id": "intellectual-property",
+        "heading": "2. Intellectual property",
+        "paragraphs": [
+          "The Alaq Solution Inc. name, Arabic and Latin wordmarks, website copy, photography and downloadable company profile PDF are the property of Alaq Solution Inc. You may download the Company Profile PDF solely for internal supplier vetting and vendor onboarding.",
+          "Amazon, Amazon.com and Amazon.ca are trademarks of Amazon.com, Inc. or its affiliates. Alaq Solution Inc. is an independent third-party retail seller and is not endorsed by or affiliated with Amazon."
+        ]
+      },
+      {
+        "id": "acceptable-use",
+        "heading": "3. Acceptable use",
+        "paragraphs": [
+          "You agree not to submit false or automated inquiry data, attempt to bypass form security checks, scrape corporate identifiers for unsolicited bulk messaging or interfere with the operation of this website."
+        ]
+      },
+      {
+        "id": "limitation-liability",
+        "heading": "4. Disclaimer and limitation of liability",
+        "paragraphs": [
+          "While we keep our company credentials and policy summaries current, this website is provided on an \"as is\" basis without warranties of uninterrupted availability. Specific commercial terms, payment schedules and MAP commitments are governed by executed wholesale agreements between Alaq Solution Inc. and each supplier."
+        ]
+      },
+      {
+        "id": "governing-law",
+        "heading": "5. Governing law",
+        "paragraphs": [
+          "These Terms are governed by the laws of the Province of [Province] and the federal laws of Canada applicable therein, without regard to conflict of law principles."
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "company": {
+    "legalName": "Alaq Solution Inc.",
+    "domain": "https://alaqsolutioninc.com",
+    "description": "Canadian wholesale e-commerce retail partner buying direct from brands and authorized distributors for Amazon.com and Amazon.ca.",
+    "province": "[Province]",
+    "country": "Canada",
+    "businessNumber": "[Business Number]",
+    "gstHstNumber": "[GST/HST Number]",
+    "usTax": "W-8BEN-E available on request",
+    "address": "[Registered Address]",
+    "cityProvince": "[City, Province]",
+    "prepLocation": "[City, State]",
+    "phone": "[Business Phone]",
+    "hours": "[Monday to Friday, 9:00 to 17:00 ET]",
+    "responseTime": "[1 business day]",
+    "yearsOperating": "[Years Operating]",
+    "marketsServed": "United States and Canada",
+    "marketplaces": "Amazon.com and Amazon.ca",
+    "paymentMethods": "Wire transfer, ACH, corporate credit card, net terms once approved",
+    "shipTo": "Amazon FBA / our prep centre in [City, State]",
+    "emails": {
+      "partners": "partners@alaqsolutioninc.com",
+      "sales": "sales@alaqsolutioninc.com",
+      "ap": "ap@alaqsolutioninc.com"
+    },
+    "social": {
+      "linkedin": "https://www.linkedin.com/company/alaq-solution-inc/",
+      "googleBusinessProfile": "[Google Business Profile URL]"
+    },
+    "booking": {
+      "calendlyUrl": "[https://calendly.com/alaqsolutioninc/15min]"
+    },
+    "integrations": {
+      "ga4MeasurementId": "[G-XXXXXXXXXX]",
+      "turnstileSiteKey": "",
+      "formEndpoint": "",
+      "googleMapEmbedUrl": ""
+    }
+  },
+  "navigation": {
+    "links": [
+      { "label": "About", "to": "/about" },
+      { "label": "How We Help Brands", "to": "/how-we-help" },
+      { "label": "Our Process", "to": "/process" },
+      { "label": "Contact", "to": "/contact" }
+    ],
+    "cta": {
+      "label": "Become a Brand Partner",
+      "to": "/partner"
+    }
+  },
+  "footer": {
+    "closingLine": "Wholesale retail execution built to protect brand value across North America.",
+    "columns": [
+      {
+        "title": "Company",
+        "links": [
+          { "label": "About", "to": "/about" },
+          { "label": "How We Help Brands", "to": "/how-we-help" },
+          { "label": "Our Process", "to": "/process" },
+          { "label": "Suppliers", "to": "/suppliers" }
+        ]
+      },
+      {
+        "title": "Partners",
+        "links": [
+          { "label": "Become a Partner", "to": "/partner" },
+          { "label": "Contact", "to": "/contact" },
+          { "label": "Company profile PDF", "href": "/company-profile.pdf", "external": true }
+        ]
+      },
+      {
+        "title": "Policies",
+        "links": [
+          { "label": "Brand Protection & MAP Policy", "to": "/brand-protection-policy" },
+          { "label": "Privacy Policy", "to": "/privacy-policy" },
+          { "label": "Terms", "to": "/terms" }
+        ]
+      }
+    ],
+    "trademarkNote": "Amazon, Amazon.com and Amazon.ca are trademarks of Amazon.com, Inc. or its affiliates. Alaq Solution Inc. is an independent seller and is not endorsed by Amazon."
+  },
+  "cookieBanner": {
+    "message": "We use essential storage to run this site and optional analytics cookies under PIPEDA and US privacy rules.",
+    "acceptLabel": "Accept",
+    "declineLabel": "Decline",
+    "settingsLabel": "Settings",
+    "saveLabel": "Save preferences"
+  }
+}

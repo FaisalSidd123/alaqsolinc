@@ -1,0 +1,508 @@
+{
+  "home": {
+    "seo": {
+      "title": "Alaq Solution Inc. — Authorized Amazon Retail Partner",
+      "description": "Canadian wholesale retail partner buying directly from brands and distributors to grow sales, protect MAP pricing, and keep listings clean on Amazon.com and Amazon.ca."
+    },
+    "hero": {
+      "headline": "Your authorized Amazon retail partner",
+      "subhead": "We help brands grow sales, protect pricing and keep listings clean on Amazon and other leading marketplaces.",
+      "primaryCta": { "label": "Become a Brand Partner", "to": "/partner" },
+      "secondaryCta": { "label": "Learn how we work", "to": "#how-it-works" },
+      "facts": [
+        "Authorized channels only",
+        "MAP-compliant pricing",
+        "Selling on Amazon.com and Amazon.ca"
+      ],
+      "fbaChip": "Ships via Amazon FBA",
+      "zoomCaption": "Every unit. Every invoice. Every listing.",
+      "images": {
+        "wide": {
+          "base": "/images/hero-wide",
+          "alt": "Long warehouse aisle lined with steel pallet racking and sealed corrugated shipping cartons"
+        },
+        "mid": {
+          "base": "/images/hero-mid",
+          "alt": "Central pallet racking bay holding neatly stacked wholesale cartons"
+        },
+        "carton": {
+          "base": "/images/hero-carton",
+          "alt": "Close-up of a single sealed kraft corrugated shipping carton on warehouse racking"
+        }
+      },
+      "shippingLabel": {
+        "title": "Chain of custody",
+        "code": "ASI-US-CA",
+        "fields": [
+          { "label": "Source", "value": "Authorized distributor" },
+          { "label": "Condition", "value": "New, sealed" },
+          { "label": "Price", "value": "At or above MAP" },
+          { "label": "Records", "value": "Invoice on file" }
+        ]
+      }
+    },
+    "tapeItems": [
+      "Authorized channels only",
+      "MAP-compliant pricing",
+      "New, sealed product",
+      "Invoice for every unit",
+      "Amazon.com",
+      "Amazon.ca"
+    ],
+    "whatBrandsGet": {
+      "heading": "Built to protect your brand, not undercut it",
+      "intro": "Four operational disciplines that keep your catalog clean, stocked and compliant across both storefronts.",
+      "panels": [
+        {
+          "id": "map-protection",
+          "serviceId": "map-enforcement",
+          "title": "MAP and price protection",
+          "body": "We follow your MAP and pricing policy on every listing, every day. Automated pricing floors protect your retail channel relationships across both US and Canadian storefronts.",
+          "linkLabel": "View MAP enforcement",
+          "image": {
+            "base": "/images/desk-invoice",
+            "alt": "Wholesale specialist reviewing supplier invoices and pricing schedules at a desk"
+          }
+        },
+        {
+          "id": "listing-optimization",
+          "serviceId": "listing-optimization",
+          "title": "Listing optimization",
+          "body": "We fix titles, images, bullet points and A+ content to raise conversion. Clean catalog data reduces customer confusion, lowers return rates and presents your products accurately.",
+          "linkLabel": "View listing optimization",
+          "image": {
+            "base": "/images/prep-station",
+            "alt": "Packing station with heavy-duty tape gun, thermal shipping labels, and corrugated boxes"
+          }
+        },
+        {
+          "id": "brand-protection",
+          "serviceId": "brand-protection",
+          "title": "Brand protection",
+          "body": "We monitor for and report unauthorized sellers, counterfeits and listing hijackers. When unauthorized offers appear, we document test buys and channel findings directly to your team.",
+          "linkLabel": "View brand protection",
+          "image": {
+            "base": "/images/service-receiving",
+            "alt": "Hand holding a barcode scanner verifying a receiving label on a wholesale carton"
+          }
+        },
+        {
+          "id": "inventory-fulfillment",
+          "serviceId": "inventory-fba",
+          "title": "Inventory and fulfillment",
+          "body": "We keep stock in Amazon FBA so your Buy Box doesn't go out of stock. Demand forecasting and scheduled reorders keep fast-moving SKUs in Prime-eligible fulfillment centres year-round.",
+          "linkLabel": "View FBA logistics",
+          "image": {
+            "base": "/images/service-fba",
+            "alt": "Stretch-wrapped pallets of sealed wholesale cartons staged by a loading dock door"
+          }
+        }
+      ]
+    },
+    "whyBrandsWork": {
+      "statement": "We buy from authorized channels, sell at your price, and look after your listing as if it were our own. Our business only works if your brand is stronger on Amazon a year from now than it is today.",
+      "stamps": ["Authorized source", "MAP compliant", "Invoice on file"],
+      "points": [
+        {
+          "icon": "handshake",
+          "title": "Long-term relationships over one-off buys",
+          "detail": "We build recurring wholesale purchase schedules rather than chasing short-term closeouts or opportunistic spot stock."
+        },
+        {
+          "icon": "file-chart",
+          "title": "Sales and performance reports shared with partner brands",
+          "detail": "Your team receives structured monthly summaries covering unit velocity, Buy Box share, stock cover and listing health."
+        },
+        {
+          "icon": "shield",
+          "title": "Clean account health and only new, authentic product",
+          "detail": "Every unit enters our prep facility directly from your warehouse or authorized distributor with traceable invoice documentation."
+        }
+      ]
+    },
+    "processPreview": {
+      "heading": "How it works",
+      "linkLabel": "See our full process",
+      "stations": [
+        {
+          "number": "01",
+          "title": "Apply",
+          "summary": "We submit our corporate credentials, tax forms and trade references for fast credit and vendor approval.",
+          "image": {
+            "base": "/images/desk-invoice",
+            "alt": "Vendor application and commercial invoices reviewed at desk"
+          }
+        },
+        {
+          "number": "02",
+          "title": "Analyze",
+          "summary": "We audit your Amazon.com and Amazon.ca listings, pricing stability and current seller landscape.",
+          "image": {
+            "base": "/images/warehouse-racking",
+            "alt": "Fulfillment facility inventory bays and storage zones"
+          }
+        },
+        {
+          "number": "03",
+          "title": "Launch",
+          "summary": "We place our opening purchase order, refine approved catalog assets and ship the first FBA inbound consignment.",
+          "image": {
+            "base": "/images/prep-station",
+            "alt": "Wholesale packing station with corrugated cartons and thermal labels"
+          }
+        },
+        {
+          "number": "04",
+          "title": "Grow",
+          "summary": "We manage recurring reorders, Sponsored Products advertising and share monthly performance summaries.",
+          "image": {
+            "base": "/images/aisle-tall",
+            "alt": "High-bay warehouse aisle stocked with palletized partner inventory"
+          }
+        }
+      ]
+    },
+    "finalCta": {
+      "heading": "Let's talk about your brand on Amazon.",
+      "body": "Send us your catalog or pricing policy and we will respond within [1 business day].",
+      "primaryLabel": "Become a Brand Partner",
+      "secondaryPrefix": "Email",
+      "image": {
+        "base": "/images/dusk-dock",
+        "alt": "Distribution center loading dock bays with freight trailers at dusk"
+      }
+    }
+  },
+  "about": {
+    "seo": {
+      "title": "About Us — Alaq Solution Inc.",
+      "description": "Learn about Alaq Solution Inc., a Canadian wholesale retail partner built for long-term brand relationships across Amazon.com and Amazon.ca."
+    },
+    "hero": {
+      "headline": "A retail partner built for the long term",
+      "intro": "Alaq Solution Inc. is a Canadian e-commerce retail company that buys wholesale inventory directly from manufacturers and authorized distributors and sells on Amazon.com and Amazon.ca.",
+      "chipLocation": "Based in [City, Province], Canada",
+      "chipMarket": "Serving US and Canadian brands",
+      "image": {
+        "base": "/images/about-warehouse",
+        "alt": "Interior view of a commercial warehouse with steel roll-up dock doors and organized pallet racking"
+      }
+    },
+    "founder": {
+      "name": "[Founder Name]",
+      "title": "[Founder Title]",
+      "linkedin": "https://www.linkedin.com/company/alaq-solution-inc/",
+      "image": {
+        "base": "/images/about-founder",
+        "alt": "[Portrait placeholder — replace with real founder portrait before launch]"
+      },
+      "paragraphs": [
+        "Alaq Solution Inc. was founded in [City, Province], Canada with a straightforward premise: brands deserve a retail partner on Amazon that behaves like a disciplined physical retailer—paying invoices on time, honouring Minimum Advertised Price policies and presenting products accurately.",
+        "Too many brands experience marketplace channels as a source of pricing erosion, fragmented listings and anonymous resellers. When brands lose control of their catalog on Amazon.com and Amazon.ca, both offline retail partners and direct-to-consumer margins suffer.",
+        "We work as an extension of your sales and brand team. By purchasing directly through authorized wholesale channels, maintaining invoice-level chain of custody and investing in listing quality, we give brand owners and distributors one reliable partner accountable for marketplace execution."
+      ],
+      "quote": "[Founder quote]"
+    },
+    "mission": {
+      "statement": "We structure every wholesale partnership for multi-year continuity—steady purchase orders, strict MAP adherence and full catalog accountability—rather than opportunistic one-off buys."
+    },
+    "record": {
+      "heading": "Company record",
+      "rows": [
+        { "term": "Legal name", "value": "Alaq Solution Inc." },
+        { "term": "Registered in", "value": "[Province], Canada" },
+        { "term": "Business Number", "value": "[Business Number]" },
+        { "term": "Years operating", "value": "[Years Operating]" },
+        { "term": "Markets served", "value": "United States and Canada" },
+        { "term": "Marketplaces", "value": "Amazon.com and Amazon.ca" }
+      ]
+    },
+    "cta": {
+      "heading": "Ready to review our partner credentials?",
+      "body": "Request a wholesale account review or download our two-page company profile.",
+      "primaryLabel": "Become a Brand Partner",
+      "secondaryLabel": "View supplier sheet",
+      "secondaryTo": "/suppliers"
+    }
+  },
+  "howWeHelp": {
+    "seo": {
+      "title": "How We Help Brands — Alaq Solution Inc.",
+      "description": "Seven retail partnership capabilities included at no agency retainer: account management, listing optimization, PPC, MAP enforcement, brand protection, FBA logistics, and monthly reporting."
+    },
+    "hero": {
+      "headline": "How we help brands grow on Amazon",
+      "subhead": "We fund the inventory, manage the marketplace workload and protect your pricing under one wholesale relationship.",
+      "photos": [
+        { "base": "/images/warehouse-racking", "alt": "Fulfillment facility storage bays" },
+        { "base": "/images/service-receiving", "alt": "Barcode scanning at receiving bay" },
+        { "base": "/images/service-fba", "alt": "Wrapped FBA pallets at dock" }
+      ]
+    },
+    "services": [
+      {
+        "id": "account-management",
+        "title": "Amazon account management",
+        "paragraphs": [
+          "Marketplace catalogs break quietly: suppressed ASINs, category mismatches, stranded inventory and broken variation families cost sales every day they sit unresolved.",
+          "We monitor catalog health daily, resolve flat-file and Seller Support cases directly and keep every SKU active and properly structured across Amazon.com and Amazon.ca."
+        ],
+        "uiLabel": "Catalog status",
+        "uiStatus": "All partner SKUs active",
+        "image": {
+          "base": "/images/warehouse-racking",
+          "alt": "High-density fulfillment shelving and organized inventory bays"
+        }
+      },
+      {
+        "id": "listing-optimization",
+        "title": "Listing and content optimization",
+        "paragraphs": [
+          "Shoppers evaluate your product in seconds based on image clarity, specification accuracy and mobile-readable bullet points.",
+          "Working strictly from your approved brand assets and style guidelines, we refine titles, secondary graphics, A+ Content modules and backend search terms to improve organic rank and conversion."
+        ],
+        "uiLabel": "Content standard",
+        "uiStatus": "Brand-approved assets only",
+        "image": {
+          "base": "/images/prep-station",
+          "alt": "FBA prep station with boxes, tape gun, and thermal labels"
+        }
+      },
+      {
+        "id": "ppc-management",
+        "title": "Advertising and PPC management",
+        "paragraphs": [
+          "Unmonitored ad spend wastes budget on broad queries, while under-supported listings lose shelf placement to lower-quality alternatives.",
+          "We manage Sponsored Products and Sponsored Brands campaigns around unit economics and SKU margin—expanding visibility for core products without asking your team for an agency fee."
+        ],
+        "uiLabel": "Ad funding",
+        "uiStatus": "Funded by Alaq Solution Inc.",
+        "image": {
+          "base": "/images/aisle-tall",
+          "alt": "Tall warehouse aisle stocked for ongoing ad-driven demand"
+        }
+      },
+      {
+        "id": "map-enforcement",
+        "title": "MAP enforcement and pricing compliance",
+        "paragraphs": [
+          "Consistent pricing protects your relationships with brick-and-mortar retailers, regional distributors and your own direct website.",
+          "We adhere strictly to your Minimum Advertised Price schedule on every SKU, every day, and flag third-party offers that undercut your policy so your compliance team has actionable evidence."
+        ],
+        "uiLabel": "Price floor",
+        "uiStatus": "At or above MAP",
+        "image": {
+          "base": "/images/desk-invoice",
+          "alt": "Specialist reviewing printed wholesale invoices and pricing terms"
+        }
+      },
+      {
+        "id": "brand-protection",
+        "title": "Brand protection",
+        "paragraphs": [
+          "Unauthorized sellers, altered bundles and counterfeit offers damage customer trust and trigger negative product reviews.",
+          "We assist with Brand Registry documentation, monitor listings for unauthorized changes or hijackers and document chain-of-custody anomalies for your legal or distribution team."
+        ],
+        "uiLabel": "Seller watch",
+        "uiStatus": "Unauthorized offers documented",
+        "image": {
+          "base": "/images/service-receiving",
+          "alt": "Barcode scanner checking carton authenticity at the receiving bay"
+        }
+      },
+      {
+        "id": "inventory-fba",
+        "title": "Inventory forecasting and FBA logistics",
+        "paragraphs": [
+          "Stockouts erase search ranking momentum and hand the Buy Box to unvetted sellers.",
+          "We forecast demand across seasonal cycles, receive stock at our prep facility in [City, State], label and inspect cartons to FBA specifications and maintain continuous Prime-eligible stock depth."
+        ],
+        "uiLabel": "Inbound status",
+        "uiStatus": "In stock at FBA",
+        "image": {
+          "base": "/images/service-fba",
+          "alt": "Wrapped pallets of FBA-ready wholesale cartons staged by a loading dock door"
+        }
+      },
+      {
+        "id": "reporting",
+        "title": "Reporting",
+        "paragraphs": [
+          "Wholesale partners should never be left guessing how their products perform online.",
+          "Each month we share a concise partner report covering sales velocity, inventory weeks of cover, advertising efficiency and pricing compliance notes."
+        ],
+        "uiLabel": "Partner summary",
+        "uiStatus": "Delivered monthly",
+        "image": {
+          "base": "/images/highway-freight",
+          "alt": "Freight transport moving wholesale inventory along highway at dusk"
+        },
+        "reportPreview": {
+          "heading": "What your monthly report covers",
+          "note": "Structure of our standard partner summary. Live metrics reflect your actual ASINs once active.",
+          "sections": [
+            { "name": "Unit sales & revenue summary", "meta": "Amazon.com & Amazon.ca breakdown" },
+            { "name": "Buy Box & MAP compliance log", "meta": "Daily floor adherence & seller alerts" },
+            { "name": "FBA inventory & reorder forecast", "meta": "On-hand units, inbound & weeks of cover" },
+            { "name": "Listing & advertising activity", "meta": "Content updates & Sponsored Products summary" }
+          ]
+        }
+      }
+    ],
+    "cta": {
+      "heading": "Discuss your catalog with our purchasing team",
+      "body": "There is no retainer or setup fee. We earn solely on authorized wholesale margin.",
+      "primaryLabel": "Become a Brand Partner",
+      "secondaryLabel": "See our process",
+      "secondaryTo": "/process"
+    }
+  },
+  "process": {
+    "seo": {
+      "title": "Our Process — Alaq Solution Inc.",
+      "description": "Our four-step onboarding and wholesale workflow: Apply, Analyze, Launch, and Grow—built for fast credit approval and smooth FBA replenishment."
+    },
+    "hero": {
+      "headline": "How we work with brands",
+      "subhead": "From credit verification to ongoing replenishment, every step is documented and predictable."
+    },
+    "stations": [
+      {
+        "step": "01",
+        "title": "Apply and connect",
+        "description": "You review our application and company details, and we send anything your credit or account team needs.",
+        "youDo": "Review our supplier sheet, verify tax and registration numbers, and share your wholesale price list and MAP policy.",
+        "weDo": "Provide incorporation records, W-8BEN-E, trade references and a signed MAP agreement.",
+        "image": { "base": "/images/desk-invoice", "alt": "Application documents and invoices reviewed at desk" }
+      },
+      {
+        "step": "02",
+        "title": "Analyze",
+        "description": "We audit your current Amazon presence—listings, pricing, other sellers, reviews and stock—and identify opportunities.",
+        "youDo": "Confirm target SKUs, minimum order quantities and any marketplace restrictions.",
+        "weDo": "Deliver a SKU-level audit highlighting suppressed content, Buy Box instability and realistic opening PO volume.",
+        "image": { "base": "/images/warehouse-racking", "alt": "Warehouse inventory racking system" }
+      },
+      {
+        "step": "03",
+        "title": "Launch",
+        "description": "We place our first purchase order, execute approved listing improvements and ship the first FBA inbound consignment.",
+        "youDo": "Confirm the opening purchase order and fulfill to our prep centre in [City, State] or agreed routing.",
+        "weDo": "Inspect cartons, verify unit integrity, apply FBA prep and launch clean listings at or above MAP.",
+        "image": { "base": "/images/prep-station", "alt": "Inbound carton prep station" }
+      },
+      {
+        "step": "04",
+        "title": "Grow",
+        "description": "We manage recurring reorders, Sponsored Products advertising and monthly partner reporting.",
+        "youDo": "Review monthly partner summaries and notify us of new product launches or seasonal promotions.",
+        "weDo": "Forecast stock cover, issue timely reorders and monitor listings daily for unauthorized sellers.",
+        "image": { "base": "/images/service-fba", "alt": "Stretch-wrapped pallets staged at loading dock" }
+      }
+    ],
+    "splitList": {
+      "needFromYou": {
+        "heading": "What we need from you",
+        "items": [
+          "Wholesale price list and minimum order requirements",
+          "Written MAP or online pricing policy",
+          "Product specifications and approved brand photography",
+          "Confirmation of authorized marketplaces (Amazon.com / Amazon.ca)"
+        ]
+      },
+      "getFromUs": {
+        "heading": "What you get from us",
+        "items": [
+          "Consistent wholesale purchase orders paid on agreed terms",
+          "Strict adherence to your pricing floor across every SKU",
+          "Clean listings, A+ Content updates and PPC support at zero agency fee",
+          "Invoice-backed inventory custody and monthly performance summaries"
+        ]
+      }
+    },
+    "cta": {
+      "heading": "Start an account review",
+      "body": "Share your catalog details or request our wholesale onboarding packet.",
+      "primaryLabel": "Become a Brand Partner",
+      "secondaryLabel": "Download company profile (PDF)",
+      "secondaryHref": "/company-profile.pdf"
+    }
+  },
+  "partner": {
+    "seo": {
+      "title": "Become a Brand Partner — Alaq Solution Inc.",
+      "description": "Submit a wholesale partnership inquiry to Alaq Solution Inc. Receive a response within 1 business day."
+    },
+    "headline": "Become a brand partner",
+    "subhead": "Tell us about your brand and we'll reply within [1 business day].",
+    "expectationsTitle": "What you can expect from us",
+    "expectations": [
+      "We pay invoices on time by wire, ACH, card or approved net terms",
+      "We follow your MAP and online pricing policy on every listing",
+      "No unauthorized repackaging, multipacks or unapproved bundling",
+      "Clean seller account health backed by authorized supplier invoices",
+      "We sell only on marketplaces you explicitly approve"
+    ]
+  },
+  "thankYou": {
+    "seo": {
+      "title": "Partner Inquiry Sent — Alaq Solution Inc.",
+      "description": "Thank you for contacting Alaq Solution Inc. Review next steps or book an introductory call."
+    },
+    "headline": "Partner inquiry sent",
+    "intro": "A confirmation email has been sent from partners@alaqsolutioninc.com. Here is what happens next:",
+    "steps": [
+      { "title": "Catalog and policy review", "detail": "Our purchasing team reviews your brand, category fit and MAP requirements." },
+      { "title": "Response within [1 business day]", "detail": "We reply directly with any credit documentation needed and an initial SKU assessment." },
+      { "title": "Introductory call", "detail": "We walk through opening purchase order logistics and marketplace goals together." }
+    ],
+    "bookCallLabel": "Book a 15-minute call",
+    "pdfLabel": "Download company profile (PDF)"
+  },
+  "contact": {
+    "seo": {
+      "title": "Contact Us — Alaq Solution Inc.",
+      "description": "Contact Alaq Solution Inc. for wholesale brand partnerships, sales inquiries, and accounts payable."
+    },
+    "headline": "Contact us",
+    "subhead": "Direct contacts for brand owners, distributor account managers and accounts payable.",
+    "mapTitle": "Alaq Solution Inc. office location",
+    "mapCta": "Load interactive Google Map"
+  },
+  "suppliers": {
+    "seo": {
+      "title": "Wholesale Partner Information — Alaq Solution Inc.",
+      "description": "Company credentials, tax identifiers, payment terms, MAP commitments, and wholesale onboarding details for brand owners and distributors."
+    },
+    "headline": "Wholesale partner information for brands and distributors",
+    "intro": "Alaq Solution Inc. is a Canadian retail company that purchases authentic inventory wholesale from manufacturers and authorized distributors. We sell strictly on approved marketplaces—currently Amazon.com and Amazon.ca—across [Product Categories].",
+    "commitmentsHeading": "Our commitments to suppliers",
+    "commitments": [
+      "Strict compliance with your MAP and online pricing policies",
+      "Only new, authentic product in original factory packaging",
+      "All invoices paid promptly on agreed terms",
+      "Sales restricted strictly to marketplaces you approve",
+      "No repackaging, relabelling or bundling without written approval"
+    ],
+    "specHeading": "Company details",
+    "documentsHeading": "Documents available on request",
+    "documentsNote": "To protect corporate records from automated scraping, verification files are sent directly to approved supplier contacts.",
+    "documents": [
+      "Certificate of Incorporation",
+      "IRS Form W-8BEN-E",
+      "Resale certificate (if applicable)",
+      "Bank reference letter",
+      "Trade references"
+    ],
+    "formHeading": "Request documents or open an account",
+    "formSubhead": "Submit your contact details below and we will reply within [1 business day]."
+  },
+  "notFound": {
+    "seo": {
+      "title": "Page Not Found — Alaq Solution Inc.",
+      "description": "The requested page could not be found on alaqsolutioninc.com."
+    },
+    "headline": "This page isn't on the shelf",
+    "body": "The link may be outdated or typed incorrectly. Return to the home page or go straight to our partner inquiry form."
+  }
+}
