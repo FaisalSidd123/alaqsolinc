@@ -514,11 +514,12 @@ export function HomePage({ loaderDone }) {
         } else if (!reduced && !isDesktop) {
           gsap.utils.toArray('.station-card').forEach((card) => {
             gsap.from(card, {
-              x: 40,
+              y: 28,
               opacity: 0,
-              duration: 0.75,
+              duration: 0.65,
               ease: 'power3.out',
-              scrollTrigger: { trigger: card, start: 'top 85%', once: true, markers: false }
+              clearProps: 'transform,opacity',
+              scrollTrigger: { trigger: card, start: 'top 88%', once: true, markers: false }
             });
           });
         }
@@ -665,8 +666,8 @@ export function HomePage({ loaderDone }) {
           </defs>
 
           <g mask="url(#hero-persp-mask)">
-            {/* Floor lines radiating from vanishing point (1080, 484) to bottom edge */}
-            <g stroke="rgba(255,255,255,0.07)" strokeWidth="1">
+            {/* Desktop floor lines radiating from vanishing point (1080, 484) to bottom edge */}
+            <g className="hero-floor-desktop" stroke="rgba(255,255,255,0.07)" strokeWidth="1">
               <line className="persp-line" x1="1080" y1="484" x2="-80" y2="900" />
               <line className="persp-line" x1="1080" y1="484" x2="180" y2="900" />
               <line className="persp-line" x1="1080" y1="484" x2="460" y2="900" />
@@ -674,6 +675,16 @@ export function HomePage({ loaderDone }) {
               <line className="persp-line" x1="1080" y1="484" x2="990" y2="900" />
               <line className="persp-line" x1="1080" y1="484" x2="1220" y2="900" />
               <line className="persp-line" x1="1080" y1="484" x2="1460" y2="900" />
+            </g>
+
+            {/* Mobile floor lines radiating from centered vanishing point inside frame (720, 460) */}
+            <g className="hero-floor-mobile" stroke="rgba(255,255,255,0.08)" strokeWidth="1">
+              <line x1="720" y1="460" x2="360" y2="900" />
+              <line x1="720" y1="460" x2="520" y2="900" />
+              <line x1="720" y1="460" x2="640" y2="900" />
+              <line x1="720" y1="460" x2="790" y2="900" />
+              <line x1="720" y1="460" x2="920" y2="900" />
+              <line x1="720" y1="460" x2="1080" y2="900" />
             </g>
 
             {/* Ceiling lines radiating to top edge */}
