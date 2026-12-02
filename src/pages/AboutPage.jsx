@@ -249,13 +249,13 @@ export function AboutPage() {
 
             <div className="col-6-12">
               <div className="spec-card record-doc-card" style={{ position: 'relative' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px 12px', marginBottom: '12px' }}>
                   <span className="type-small text-steel">Registration summary</span>
                   <span className="stamp-badge stamp-badge--green verified-stamp">Verified details</span>
                 </div>
                 <dl style={{ margin: 0 }}>
                   {content.record.rows.map((row) => (
-                    <div key={row.term} className="spec-row" style={{ gridTemplateColumns: '190px 1fr' }}>
+                    <div key={row.term} className="spec-row spec-row--wide">
                       <dt className="spec-row__term">{row.term}</dt>
                       <dd className="spec-row__val" style={{ margin: 0 }}>
                         {row.value}

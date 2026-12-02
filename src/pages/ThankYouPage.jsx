@@ -91,7 +91,7 @@ export function ThankYouPage() {
           <div style={{ maxWidth: '780px' }}>
             <div className="spec-card" style={{ background: 'var(--ice)', border: 'none' }}>
               {content.steps.map((step, idx) => (
-                <div key={step.title} className="spec-row" style={{ gridTemplateColumns: '140px 1fr' }}>
+                <div key={step.title} className="spec-row spec-row--medium">
                   <span className="spec-row__term">Step 0{idx + 1}</span>
                   <div>
                     <h2 className="type-h3">{step.title}</h2>

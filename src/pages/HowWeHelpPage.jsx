@@ -95,16 +95,11 @@ export function HowWeHelpPage() {
             </div>
 
             <div className="col-7-12">
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '14px', alignItems: 'center' }}>
+              <div className="hero-triptych">
                 {content.hero.photos.map((ph, idx) => (
                   <div
                     key={ph.base}
-                    className="photo-frame hero-drift-photo"
-                    style={{
-                      aspectRatio: '3 / 4',
-                      marginTop: idx === 1 ? '36px' : idx === 2 ? '-24px' : '0',
-                      boxShadow: 'var(--shadow-float)'
-                    }}
+                    className={`photo-frame hero-drift-photo hero-triptych__item hero-triptych__item--${idx + 1}`}
                   >
                     <ResponsivePicture
                       base={ph.base}

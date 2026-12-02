@@ -903,29 +903,31 @@ export function HomePage({ loaderDone }) {
                   {idx === 1 ? (
                     /* Card 2: Before / After Listing Comparison */
                     <div className="listing-compare">
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <span className="type-small text-steel">Before</span>
-                        <span className="type-small text-steel">Unoptimized listing</span>
-                      </div>
-                      <div style={{ display: 'grid', gridTemplateColumns: '96px 1fr', gap: '16px', alignItems: 'center' }}>
-                        <div style={{ aspectRatio: '1/1', background: 'var(--ice)', borderRadius: '10px' }} />
-                        <div>
-                          <div className="invoice-skeleton-line" style={{ width: '88%' }} />
-                          <div className="invoice-skeleton-line" style={{ width: '65%' }} />
-                          <div className="invoice-skeleton-line" style={{ width: '74%', marginBottom: 0 }} />
+                      <div className="listing-before-layer">
+                        <div className="listing-card-head">
+                          <span className="type-small text-steel">Before</span>
+                          <span className="type-small text-steel">Unoptimized listing</span>
                         </div>
+                        <div className="listing-media-row listing-media-row--before">
+                          <div style={{ aspectRatio: '1/1', background: 'var(--ice)', borderRadius: '10px' }} />
+                          <div>
+                            <div className="invoice-skeleton-line" style={{ width: '88%' }} />
+                            <div className="invoice-skeleton-line" style={{ width: '65%' }} />
+                            <div className="invoice-skeleton-line" style={{ width: '74%', marginBottom: 0 }} />
+                          </div>
+                        </div>
+                        <div className="type-small text-steel">Missing A+ Content &amp; suppressed attributes</div>
                       </div>
-                      <div className="type-small text-steel">Missing A+ Content &amp; suppressed attributes</div>
 
                       <div className="listing-after-layer">
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                        <div className="listing-card-head">
                           <span className="status-pill-green">
                             <CheckIcon size={13} />
                             <span>After</span>
                           </span>
                           <span className="type-small text-steel">Brand-approved listing</span>
                         </div>
-                        <div style={{ display: 'grid', gridTemplateColumns: '112px 1fr', gap: '16px', alignItems: 'center' }}>
+                        <div className="listing-media-row listing-media-row--after">
                           <div className="photo-frame" style={{ aspectRatio: '1/1', borderRadius: '12px' }}>
                             <ResponsivePicture base={panel.image.base} alt={panel.image.alt} sizes="200px" />
                           </div>

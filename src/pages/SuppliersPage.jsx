@@ -185,7 +185,7 @@ export function SuppliersPage() {
             <div className="col-6-12">
               <div className="spec-card">
                 {content.documents.map((docName) => (
-                  <div key={docName} className="spec-row" style={{ gridTemplateColumns: '1fr auto' }}>
+                  <div key={docName} className="spec-row spec-row--split">
                     <span style={{ fontWeight: 500, display: 'inline-flex', alignItems: 'center', gap: '10px' }}>
                       <LockIcon size={15} />
                       <span>{docName}</span>
