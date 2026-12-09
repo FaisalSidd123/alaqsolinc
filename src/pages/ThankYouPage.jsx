@@ -1,14 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import pagesData from '../content/pages.json';
-import { CalendlyModal } from '../components/CalendlyModal';
 import { SeoHead } from '../components/SeoHead';
-import { trackEvent } from '../utils/analytics';
 import { loadGsap, prefersReducedMotion } from '../utils/motion';
 
 export function ThankYouPage() {
   const content = pagesData.thankYou;
-  const [calendlyOpen, setCalendlyOpen] = useState(false);
   const animRef = useRef(null);
 
   useEffect(() => {
@@ -104,36 +101,13 @@ export function ThankYouPage() {
             </div>
 
             <div className="btn-group" style={{ marginTop: '36px' }}>
-              <button
-                type="button"
-                className="btn btn--primary"
-                onClick={() => {
-                  trackEvent('call_booking_opened', { location: 'thank_you' });
-                  setCalendlyOpen(true);
-                }}
-              >
-                {content.bookCallLabel}
-              </button>
-
-              <a
-                href="/company-profile.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn--secondary"
-                onClick={() => trackEvent('pdf_download', { location: 'thank_you' })}
-              >
-                {content.pdfLabel}
-              </a>
-
-              <Link to="/" className="text-link type-small" style={{ marginLeft: '8px' }}>
+              <Link to="/" className="btn btn--primary">
                 Return to Home
               </Link>
             </div>
           </div>
         </div>
       </section>
-
-      <CalendlyModal open={calendlyOpen} onClose={() => setCalendlyOpen(false)} />
     </div>
   );
 }

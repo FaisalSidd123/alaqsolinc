@@ -97,38 +97,19 @@ export function Footer({ onOpenCookieSettings }) {
             <div className="site-footer__col-title">Contact</div>
             <ul className="site-footer__list">
               <li>
-                <a href={`mailto:${siteConfig.company.emails.partners}`} className="text-link">
-                  {siteConfig.company.emails.partners}
+                <a href={`mailto:${siteConfig.company.email}`} className="text-link">
+                  {siteConfig.company.email}
                 </a>
               </li>
-              <li>
-                <a href={`mailto:${siteConfig.company.emails.ap}`} className="text-link">
-                  {siteConfig.company.emails.ap}
-                </a>
-              </li>
-              <li style={{ color: 'rgba(255,255,255,0.82)' }}>{siteConfig.company.phone}</li>
-              <li>
-                <a
-                  href={siteConfig.company.social.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-link"
-                >
-                  LinkedIn
-                </a>
-              </li>
+              <li style={{ color: 'rgba(255,255,255,0.82)' }}>{siteConfig.company.location}</li>
             </ul>
           </div>
         </div>
 
         <div className="site-footer__legal footer-reveal">
           <div>
-            <p style={{ margin: '0 0 6px' }}>
-              <strong>{siteConfig.company.legalName}</strong> — {siteConfig.company.address}
-            </p>
             <p style={{ margin: 0 }}>
-              Registered in {siteConfig.company.province}, {siteConfig.company.country} | BN{' '}
-              {siteConfig.company.businessNumber}
+              <strong>{siteConfig.company.legalName}</strong> — {siteConfig.company.location}
             </p>
           </div>
 

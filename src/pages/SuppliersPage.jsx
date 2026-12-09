@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import siteConfig from '../content/site.json';
 import pagesData from '../content/pages.json';
-import { CalendlyModal } from '../components/CalendlyModal';
 import { CheckIcon, CopyIcon, LockIcon } from '../components/Icons';
 import { PartnerForm } from '../components/PartnerForm';
 import { SeoHead } from '../components/SeoHead';
@@ -14,23 +13,15 @@ export function SuppliersPage() {
   const [copiedKey, setCopiedKey] = useState('');
   const [copiedAll, setCopiedAll] = useState(false);
   const [prefillMessage, setPrefillMessage] = useState('');
-  const [calendlyOpen, setCalendlyOpen] = useState(false);
 
   useEffect(() => {
     trackEvent('suppliers_page_view', { page_path: '/suppliers' });
   }, []);
 
   const specRows = [
-    { key: 'legalName', term: 'Legal name', value: c.legalName },
-    { key: 'province', term: 'Registered in', value: `${c.province}, ${c.country}` },
-    { key: 'bn', term: 'Business Number', value: c.businessNumber },
-    { key: 'gst', term: 'GST/HST', value: c.gstHstNumber },
-    { key: 'usTax', term: 'US tax', value: c.usTax },
-    { key: 'address', term: 'Address', value: c.address },
-    { key: 'phone', term: 'Phone', value: c.phone },
-    { key: 'ap', term: 'Accounts payable', value: c.emails.ap },
-    { key: 'payment', term: 'Payment methods', value: c.paymentMethods },
-    { key: 'shipTo', term: 'Ship-to', value: c.shipTo }
+    { key: 'legalName', term: 'Company', value: c.legalName },
+    { key: 'location', term: 'Location', value: c.location },
+    { key: 'email', term: 'Email', value: c.email }
   ];
 
   const copyRow = async (key, value) => {
@@ -77,25 +68,9 @@ export function SuppliersPage() {
               {content.intro}
             </p>
             <div className="btn-group" style={{ marginTop: '28px' }}>
-              <a
-                href="/company-profile.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn--primary"
-                onClick={() => trackEvent('pdf_download', { location: 'suppliers_hero' })}
-              >
-                Download company profile (PDF)
+              <a href="#supplier-inquiry-form" className="btn btn--primary">
+                Open an account
               </a>
-              <button
-                type="button"
-                className="btn btn--secondary-dark"
-                onClick={() => {
-                  trackEvent('call_booking_opened', { location: 'suppliers_hero' });
-                  setCalendlyOpen(true);
-                }}
-              >
-                Book a 15-minute call
-              </button>
             </div>
           </div>
         </div>
@@ -208,18 +183,6 @@ export function SuppliersPage() {
               <p className="text-steel" style={{ marginTop: '12px' }}>
                 {content.formSubhead}
               </p>
-              <div style={{ marginTop: '24px' }}>
-                <button
-                  type="button"
-                  className="btn btn--secondary"
-                  onClick={() => {
-                    trackEvent('call_booking_opened', { location: 'suppliers_form' });
-                    setCalendlyOpen(true);
-                  }}
-                >
-                  Book a 15-minute call
-                </button>
-              </div>
             </div>
 
             <div className="col-6-12">
@@ -230,8 +193,6 @@ export function SuppliersPage() {
           </div>
         </div>
       </section>
-
-      <CalendlyModal open={calendlyOpen} onClose={() => setCalendlyOpen(false)} />
     </div>
   );
 }

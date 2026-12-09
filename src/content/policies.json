@@ -5,7 +5,7 @@
       "description": "Alaq Solution Inc.'s binding standards for Minimum Advertised Price (MAP) compliance, authorized sourcing, invoice custody, and marketplace restriction."
     },
     "title": "Brand Protection & MAP Policy",
-    "lastUpdated": "[Month Day, Year]",
+    "lastUpdated": "December 9, 2026",
     "reviewNotice": "",
     "intro": "Alaq Solution Inc. operates on a single principle: a wholesale partnership only endures when the brand's retail pricing, catalog accuracy and channel reputation remain intact. This policy documents our operational commitments to every brand owner and authorized distributor we purchase from.",
     "sections": [
@@ -51,7 +51,7 @@
         "id": "reporting-concerns",
         "heading": "6. Raising a compliance concern",
         "paragraphs": [
-          "If a brand owner or distributor has a question regarding any listing, pricing anomaly, catalog attribute or authorized seller status, contact partners@alaqsolutioninc.com with the ASIN or SKU reference. Our compliance team responds within [1 business day] and resolves verified discrepancies immediately."
+          "If a brand owner or distributor has a question regarding any listing, pricing anomaly, catalog attribute or authorized seller status, contact syedali@alaqsolutioninc.com with the ASIN or SKU reference. We respond promptly and resolve verified discrepancies as quickly as possible."
         ]
       }
     ]
@@ -62,8 +62,8 @@
       "description": "Privacy Policy for alaqsolutioninc.com covering Canadian PIPEDA and US privacy requirements, form submissions, and analytics cookies."
     },
     "title": "Privacy Policy",
-    "lastUpdated": "[Month Day, Year]",
-    "reviewNotice": "[Review with legal counsel before launch]",
+    "lastUpdated": "December 9, 2026",
+    "reviewNotice": "",
     "intro": "Alaq Solution Inc. (\"we\", \"us\", \"our\") respects the privacy of business contacts who visit alaqsolutioninc.com or submit wholesale partnership inquiries. This Privacy Policy explains what information we collect, how we use it and how you may exercise your rights under Canada's Personal Information Protection and Electronic Documents Act (PIPEDA) and applicable United States privacy laws.",
     "sections": [
       {
@@ -95,7 +95,7 @@
         "id": "third-party-processors",
         "heading": "4. Third-party service providers",
         "paragraphs": [
-          "Embedded scheduling (Calendly) and interactive maps (Google Maps) load only when you explicitly click to open them. Form spam protection (Cloudflare Turnstile or reCAPTCHA) and transactional email delivery are processed solely to verify genuine inquiries and route messages to partners@alaqsolutioninc.com."
+          "Form submissions are delivered by email through our form-processing provider (Web3Forms), solely to route your inquiry to syedali@alaqsolutioninc.com. We do not use these providers for marketing."
         ]
       },
       {
@@ -109,7 +109,7 @@
         "id": "privacy-requests",
         "heading": "6. Access, correction and deletion requests",
         "paragraphs": [
-          "Under PIPEDA and applicable US state privacy statutes, you may request access to, correction of or deletion of personal information held by Alaq Solution Inc. Send privacy requests to partners@alaqsolutioninc.com with the subject line \"Privacy Request\" or write to us at [Registered Address]."
+          "Under PIPEDA and applicable US state privacy statutes, you may request access to, correction of or deletion of personal information held by Alaq Solution Inc. Send privacy requests to syedali@alaqsolutioninc.com with the subject line \"Privacy Request\". Alaq Solution Inc., Toronto, Ontario, Canada."
         ]
       }
     ]
@@ -120,8 +120,8 @@
       "description": "Terms governing access to alaqsolutioninc.com, informational materials, and wholesale inquiry submissions."
     },
     "title": "Terms of Use",
-    "lastUpdated": "[Month Day, Year]",
-    "reviewNotice": "[Review with legal counsel before launch]",
+    "lastUpdated": "December 9, 2026",
+    "reviewNotice": "",
     "intro": "By accessing alaqsolutioninc.com, you agree to the following terms governing use of this website and its informational materials.",
     "sections": [
       {
@@ -157,7 +157,7 @@
         "id": "governing-law",
         "heading": "5. Governing law",
         "paragraphs": [
-          "These Terms are governed by the laws of the Province of [Province] and the federal laws of Canada applicable therein, without regard to conflict of law principles."
+          "These Terms are governed by the laws of the Province of Ontario and the federal laws of Canada applicable therein, without regard to conflict of law principles."
         ]
       }
     ]

@@ -989,7 +989,7 @@ export function HomePage({ loaderDone }) {
                           </div>
                           <div className="ui-status-row">
                             <span>Alaq Solution Inc.</span>
-                            <span className="status-pill-green">Authorized</span>
+                            <span className="status-pill-green">Retail partner</span>
                           </div>
                           <div className="ui-status-row">
                             <span>Unverified third-party</span>
@@ -1139,10 +1139,10 @@ export function HomePage({ loaderDone }) {
                   {content.finalCta.primaryLabel}
                 </Link>
                 <a
-                  href={`mailto:${siteConfig.company.emails.partners}`}
+                  href={`mailto:${siteConfig.company.email}`}
                   className="btn btn--secondary-dark"
                 >
-                  {content.finalCta.secondaryPrefix} {siteConfig.company.emails.partners}
+                  {content.finalCta.secondaryPrefix} {siteConfig.company.email}
                 </a>
               </div>
             </div>

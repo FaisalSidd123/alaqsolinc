@@ -1,11 +1,11 @@
 {
   "home": {
     "seo": {
-      "title": "Alaq Solution Inc. — Authorized Amazon Retail Partner",
+      "title": "Alaq Solution Inc. — Amazon Retail Partner for Brands",
       "description": "Canadian wholesale retail partner buying directly from brands and distributors to grow sales, protect MAP pricing, and keep listings clean on Amazon.com and Amazon.ca."
     },
     "hero": {
-      "headline": "Your authorized Amazon retail partner",
+      "headline": "Your Amazon retail partner for brands",
       "subhead": "We help brands grow sales, protect pricing and keep listings clean on Amazon and other leading marketplaces.",
       "primaryCta": { "label": "Become a Brand Partner", "to": "/partner" },
       "secondaryCta": { "label": "Learn how we work", "to": "#how-it-works" },
@@ -164,7 +164,7 @@
     },
     "finalCta": {
       "heading": "Let's talk about your brand on Amazon.",
-      "body": "Send us your catalog or pricing policy and we will respond within [1 business day].",
+      "body": "Send us your catalog or pricing policy and we will respond promptly.",
       "primaryLabel": "Become a Brand Partner",
       "secondaryPrefix": "Email",
       "image": {
@@ -180,46 +180,29 @@
     },
     "hero": {
       "headline": "A retail partner built for the long term",
-      "intro": "Alaq Solution Inc. is a Canadian e-commerce retail company that buys wholesale inventory directly from manufacturers and authorized distributors and sells on Amazon.com and Amazon.ca.",
-      "chipLocation": "Based in [City, Province], Canada",
+      "intro": "Alaq Solution Inc. is an online retail partner that buys inventory from brands and authorized distributors and sells it on Amazon.com and Amazon.ca, respecting each brand's pricing and MAP policies and keeping every listing accurate.",
+      "chipLocation": "Based in Toronto, Ontario, Canada",
       "chipMarket": "Serving US and Canadian brands",
       "image": {
         "base": "/images/about-warehouse",
         "alt": "Interior view of a commercial warehouse with steel roll-up dock doors and organized pallet racking"
       }
     },
-    "founder": {
-      "name": "[Founder Name]",
-      "title": "[Founder Title]",
-      "linkedin": "https://www.linkedin.com/company/alaq-solution-inc/",
-      "image": {
-        "base": "/images/about-founder",
-        "alt": "[Portrait placeholder — replace with real founder portrait before launch]"
-      },
-      "paragraphs": [
-        "Alaq Solution Inc. was founded in [City, Province], Canada with a straightforward premise: brands deserve a retail partner on Amazon that behaves like a disciplined physical retailer—paying invoices on time, honouring Minimum Advertised Price policies and presenting products accurately.",
-        "Too many brands experience marketplace channels as a source of pricing erosion, fragmented listings and anonymous resellers. When brands lose control of their catalog on Amazon.com and Amazon.ca, both offline retail partners and direct-to-consumer margins suffer.",
-        "We work as an extension of your sales and brand team. By purchasing directly through authorized wholesale channels, maintaining invoice-level chain of custody and investing in listing quality, we give brand owners and distributors one reliable partner accountable for marketplace execution."
-      ],
-      "quote": "[Founder quote]"
+    "whatWeDo": {
+      "heading": "What we do",
+      "items": [
+        "We buy inventory from brands and their authorized distributors",
+        "We sell on Amazon in the United States (Amazon.com) and Canada (Amazon.ca)",
+        "We respect each brand's pricing and MAP policies",
+        "We keep product listings accurate and up to date"
+      ]
     },
     "mission": {
       "statement": "We structure every wholesale partnership for multi-year continuity—steady purchase orders, strict MAP adherence and full catalog accountability—rather than opportunistic one-off buys."
     },
-    "record": {
-      "heading": "Company record",
-      "rows": [
-        { "term": "Legal name", "value": "Alaq Solution Inc." },
-        { "term": "Registered in", "value": "[Province], Canada" },
-        { "term": "Business Number", "value": "[Business Number]" },
-        { "term": "Years operating", "value": "[Years Operating]" },
-        { "term": "Markets served", "value": "United States and Canada" },
-        { "term": "Marketplaces", "value": "Amazon.com and Amazon.ca" }
-      ]
-    },
     "cta": {
       "heading": "Ready to review our partner credentials?",
-      "body": "Request a wholesale account review or download our two-page company profile.",
+      "body": "Request a wholesale account review or view our supplier information.",
       "primaryLabel": "Become a Brand Partner",
       "secondaryLabel": "View supplier sheet",
       "secondaryTo": "/suppliers"
@@ -315,7 +298,7 @@
         "title": "Inventory forecasting and FBA logistics",
         "paragraphs": [
           "Stockouts erase search ranking momentum and hand the Buy Box to unvetted sellers.",
-          "We forecast demand across seasonal cycles, receive stock at our prep facility in [City, State], label and inspect cartons to FBA specifications and maintain continuous Prime-eligible stock depth."
+          "We forecast demand across seasonal cycles, receive stock at our prep facility, label and inspect cartons to FBA specifications and maintain continuous Prime-eligible stock depth."
         ],
         "uiLabel": "Inbound status",
         "uiStatus": "In stock at FBA",
@@ -371,7 +354,7 @@
         "step": "01",
         "title": "Apply and connect",
         "description": "You review our application and company details, and we send anything your credit or account team needs.",
-        "youDo": "Review our supplier sheet, verify tax and registration numbers, and share your wholesale price list and MAP policy.",
+        "youDo": "Review our supplier information and share your wholesale price list and MAP policy.",
         "weDo": "Provide incorporation records, W-8BEN-E, trade references and a signed MAP agreement.",
         "image": { "base": "/images/desk-invoice", "alt": "Application documents and invoices reviewed at desk" }
       },
@@ -387,7 +370,7 @@
         "step": "03",
         "title": "Launch",
         "description": "We place our first purchase order, execute approved listing improvements and ship the first FBA inbound consignment.",
-        "youDo": "Confirm the opening purchase order and fulfill to our prep centre in [City, State] or agreed routing.",
+        "youDo": "Confirm the opening purchase order and ship to our prep centre or agreed routing.",
         "weDo": "Inspect cartons, verify unit integrity, apply FBA prep and launch clean listings at or above MAP.",
         "image": { "base": "/images/prep-station", "alt": "Inbound carton prep station" }
       },
@@ -424,17 +407,17 @@
       "heading": "Start an account review",
       "body": "Share your catalog details or request our wholesale onboarding packet.",
       "primaryLabel": "Become a Brand Partner",
-      "secondaryLabel": "Download company profile (PDF)",
-      "secondaryHref": "/company-profile.pdf"
+      "secondaryLabel": "View supplier information",
+      "secondaryTo": "/suppliers"
     }
   },
   "partner": {
     "seo": {
       "title": "Become a Brand Partner — Alaq Solution Inc.",
-      "description": "Submit a wholesale partnership inquiry to Alaq Solution Inc. Receive a response within 1 business day."
+      "description": "Submit a wholesale partnership inquiry to Alaq Solution Inc. and we will get back to you by email."
     },
     "headline": "Become a brand partner",
-    "subhead": "Tell us about your brand and we'll reply within [1 business day].",
+    "subhead": "Tell us about your brand and we'll reply promptly by email.",
     "expectationsTitle": "What you can expect from us",
     "expectations": [
       "We pay invoices on time by wire, ACH, card or approved net terms",
@@ -447,35 +430,31 @@
   "thankYou": {
     "seo": {
       "title": "Partner Inquiry Sent — Alaq Solution Inc.",
-      "description": "Thank you for contacting Alaq Solution Inc. Review next steps or book an introductory call."
+      "description": "Thank you for contacting Alaq Solution Inc. Review what happens next."
     },
     "headline": "Partner inquiry sent",
-    "intro": "A confirmation email has been sent from partners@alaqsolutioninc.com. Here is what happens next:",
+    "intro": "Thank you, we'll get back to you by email.",
     "steps": [
       { "title": "Catalog and policy review", "detail": "Our purchasing team reviews your brand, category fit and MAP requirements." },
-      { "title": "Response within [1 business day]", "detail": "We reply directly with any credit documentation needed and an initial SKU assessment." },
+      { "title": "Response by email", "detail": "We reply directly with any credit documentation needed and an initial SKU assessment." },
       { "title": "Introductory call", "detail": "We walk through opening purchase order logistics and marketplace goals together." }
-    ],
-    "bookCallLabel": "Book a 15-minute call",
-    "pdfLabel": "Download company profile (PDF)"
+    ]
   },
   "contact": {
     "seo": {
       "title": "Contact Us — Alaq Solution Inc.",
-      "description": "Contact Alaq Solution Inc. for wholesale brand partnerships, sales inquiries, and accounts payable."
+      "description": "Contact Alaq Solution Inc. (Toronto, Ontario, Canada) by email about wholesale brand partnerships."
     },
     "headline": "Contact us",
-    "subhead": "Direct contacts for brand owners, distributor account managers and accounts payable.",
-    "mapTitle": "Alaq Solution Inc. office location",
-    "mapCta": "Load interactive Google Map"
+    "subhead": "Brand owners and distributors can reach us by email or through our partner inquiry form."
   },
   "suppliers": {
     "seo": {
       "title": "Wholesale Partner Information — Alaq Solution Inc.",
-      "description": "Company credentials, tax identifiers, payment terms, MAP commitments, and wholesale onboarding details for brand owners and distributors."
+      "description": "Company details, MAP commitments and wholesale onboarding information for brand owners and distributors."
     },
     "headline": "Wholesale partner information for brands and distributors",
-    "intro": "Alaq Solution Inc. is a Canadian retail company that purchases authentic inventory wholesale from manufacturers and authorized distributors. We sell strictly on approved marketplaces—currently Amazon.com and Amazon.ca—across [Product Categories].",
+    "intro": "Alaq Solution Inc. is a Canadian retail company that purchases authentic inventory wholesale from manufacturers and authorized distributors. We sell strictly on approved marketplaces—currently Amazon.com and Amazon.ca.",
     "commitmentsHeading": "Our commitments to suppliers",
     "commitments": [
       "Strict compliance with your MAP and online pricing policies",
@@ -495,7 +474,7 @@
       "Trade references"
     ],
     "formHeading": "Request documents or open an account",
-    "formSubhead": "Submit your contact details below and we will reply within [1 business day]."
+    "formSubhead": "Submit your contact details below and we will reply promptly by email."
   },
   "notFound": {
     "seo": {

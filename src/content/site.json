@@ -3,39 +3,14 @@
     "legalName": "Alaq Solution Inc.",
     "domain": "https://alaqsolutioninc.com",
     "description": "Canadian wholesale e-commerce retail partner buying direct from brands and authorized distributors for Amazon.com and Amazon.ca.",
-    "province": "[Province]",
-    "country": "Canada",
-    "businessNumber": "[Business Number]",
-    "gstHstNumber": "[GST/HST Number]",
-    "usTax": "W-8BEN-E available on request",
-    "address": "[Registered Address]",
-    "cityProvince": "[City, Province]",
-    "prepLocation": "[City, State]",
-    "phone": "[Business Phone]",
-    "hours": "[Monday to Friday, 9:00 to 17:00 ET]",
-    "responseTime": "[1 business day]",
-    "yearsOperating": "[Years Operating]",
+    "location": "Toronto, Ontario, Canada",
+    "email": "syedali@alaqsolutioninc.com",
     "marketsServed": "United States and Canada",
     "marketplaces": "Amazon.com and Amazon.ca",
-    "paymentMethods": "Wire transfer, ACH, corporate credit card, net terms once approved",
-    "shipTo": "Amazon FBA / our prep centre in [City, State]",
-    "emails": {
-      "partners": "partners@alaqsolutioninc.com",
-      "sales": "sales@alaqsolutioninc.com",
-      "ap": "ap@alaqsolutioninc.com"
-    },
-    "social": {
-      "linkedin": "https://www.linkedin.com/company/alaq-solution-inc/",
-      "googleBusinessProfile": "[Google Business Profile URL]"
-    },
-    "booking": {
-      "calendlyUrl": "[https://calendly.com/alaqsolutioninc/15min]"
-    },
     "integrations": {
       "ga4MeasurementId": "[G-XXXXXXXXXX]",
-      "turnstileSiteKey": "",
-      "formEndpoint": "",
-      "googleMapEmbedUrl": ""
+      "formEndpoint": "https://api.web3forms.com/submit",
+      "web3formsAccessKey": "647e6e07-dbf0-45e7-b46e-36174b68ea34"
     }
   },
   "navigation": {
@@ -66,8 +41,7 @@
         "title": "Partners",
         "links": [
           { "label": "Become a Partner", "to": "/partner" },
-          { "label": "Contact", "to": "/contact" },
-          { "label": "Company profile PDF", "href": "/company-profile.pdf", "external": true }
+          { "label": "Contact", "to": "/contact" }
         ]
       },
       {

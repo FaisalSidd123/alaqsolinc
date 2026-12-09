@@ -1,34 +1,24 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import siteConfig from '../content/site.json';
 import pagesData from '../content/pages.json';
 import { CheckIcon, CopyIcon } from '../components/Icons';
-import { ResponsivePicture } from '../components/ResponsivePicture';
 import { SeoHead } from '../components/SeoHead';
 
 export function ContactPage() {
   const content = pagesData.contact;
   const company = siteConfig.company;
-  const [copiedKey, setCopiedKey] = useState('');
-  const [mapLoaded, setMapLoaded] = useState(false);
+  const [copied, setCopied] = useState(false);
 
-  const copyValue = async (key, val) => {
+  const copyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(val);
-      setCopiedKey(key);
-      window.setTimeout(() => setCopiedKey(''), 1500);
+      await navigator.clipboard.writeText(company.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1500);
     } catch {
       // clipboard unavailable
     }
   };
-
-  const contactCards = [
-    { key: 'partners', title: 'Partnerships', role: 'Wholesale accounts & brand onboarding', value: company.emails.partners, href: `mailto:${company.emails.partners}` },
-    { key: 'sales', title: 'Sales', role: 'Catalogs, pricing sheets & MAP updates', value: company.emails.sales, href: `mailto:${company.emails.sales}` },
-    { key: 'ap', title: 'Accounts payable', role: 'Invoices, remittances & credit checks', value: company.emails.ap, href: `mailto:${company.emails.ap}` }
-  ];
-
-  const embedUrl = company.integrations.googleMapEmbedUrl;
-  const hasEmbedUrl = embedUrl && !embedUrl.startsWith('[');
 
   return (
     <div>
@@ -46,163 +36,56 @@ export function ContactPage() {
         </div>
       </section>
 
-      {/* Three Contact Cards (White) */}
+      {/* Company contact details (White) */}
       <section className="section surface-white">
         <div className="container">
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-              gap: '24px'
-            }}
-          >
-            {contactCards.map((card) => (
-              <div
-                key={card.key}
-                className="surface-ice"
-                style={{
-                  borderRadius: 'var(--radius-card)',
-                  padding: '28px',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between',
-                  gap: '18px'
-                }}
-              >
-                <div>
-                  <h3>{card.title}</h3>
-                  <p className="type-small text-steel" style={{ marginTop: '6px' }}>
-                    {card.role}
-                  </p>
-                  <div style={{ marginTop: '14px', fontWeight: 500 }}>
-                    <a href={card.href} className="text-link">
-                      {card.value}
-                    </a>
-                  </div>
-                </div>
-                <div>
-                  <button
-                    type="button"
-                    className="btn btn--secondary btn--small"
-                    onClick={() => copyValue(card.key, card.value)}
-                  >
-                    {copiedKey === card.key ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
-                    <span>{copiedKey === card.key ? 'Copied' : 'Copy'}</span>
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Office & Map Facade (Ice) */}
-      <section className="section surface-ice">
-        <div className="container">
-          <div className="grid-12" style={{ alignItems: 'center' }}>
+          <div className="grid-12" style={{ alignItems: 'start' }}>
             <div className="col-1-5">
-              <div className="spec-card">
-                <div className="spec-row" style={{ gridTemplateColumns: '1fr auto' }}>
-                  <div>
-                    <div className="spec-row__term">Phone</div>
-                    <div className="spec-row__val" style={{ marginTop: '4px' }}>
-                      <a href={`tel:${company.phone.replace(/[^\d+]/g, '')}`}>{company.phone}</a>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    className="btn btn--secondary btn--small"
-                    onClick={() => copyValue('phone', company.phone)}
-                  >
-                    {copiedKey === 'phone' ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
-                    <span>{copiedKey === 'phone' ? 'Copied' : 'Copy'}</span>
-                  </button>
-                </div>
-
-                <div className="spec-row" style={{ gridTemplateColumns: '1fr' }}>
-                  <div>
-                    <div className="spec-row__term">Address</div>
-                    <div className="spec-row__val" style={{ marginTop: '4px' }}>{company.address}</div>
-                  </div>
-                </div>
-
-                <div className="spec-row" style={{ gridTemplateColumns: '1fr' }}>
-                  <div>
-                    <div className="spec-row__term">Hours</div>
-                    <div className="spec-row__val" style={{ marginTop: '4px' }}>{company.hours}</div>
-                  </div>
-                </div>
-              </div>
-
+              <h2>Get in touch</h2>
+              <p className="text-steel" style={{ marginTop: '12px' }}>
+                Email us directly, or use the form that fits you: brand owners can apply to become a
+                partner, and distributors or suppliers can request documents or open an account.
+              </p>
               <div className="btn-group" style={{ marginTop: '24px' }}>
-                <a
-                  href={company.social.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn--secondary"
-                >
-                  LinkedIn company page
-                </a>
-                {company.social.googleBusinessProfile && !company.social.googleBusinessProfile.startsWith('[') ? (
-                  <a
-                    href={company.social.googleBusinessProfile}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn--secondary"
-                  >
-                    Google Business Profile
-                  </a>
-                ) : (
-                  <span className="type-small text-steel">
-                    Google Business Profile: {company.social.googleBusinessProfile}
-                  </span>
-                )}
+                <Link to="/partner" className="btn btn--primary">
+                  Become a Brand Partner
+                </Link>
+                <Link to="/suppliers#supplier-inquiry-form" className="btn btn--secondary">
+                  Supplier inquiry
+                </Link>
               </div>
             </div>
 
             <div className="col-6-12">
-              <div className="map-facade">
-                {mapLoaded && hasEmbedUrl ? (
-                  <iframe
-                    title={content.mapTitle}
-                    src={embedUrl}
-                    style={{ width: '100%', height: '100%', border: 'none' }}
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                  />
-                ) : (
-                  <>
-                    <ResponsivePicture
-                      base="/images/contact-map-facade"
-                      alt="Static navy-tinted map preview for Alaq Solution Inc. office"
-                      sizes="(max-width: 960px) 100vw, 52vw"
-                    />
-                    <div className="map-facade__overlay">
-                      {mapLoaded && !hasEmbedUrl ? (
-                        <div
-                          style={{
-                            background: 'var(--white)',
-                            padding: '14px 18px',
-                            borderRadius: 'var(--radius-control)',
-                            boxShadow: 'var(--shadow-float)',
-                            fontSize: '0.875rem'
-                          }}
-                        >
-                          Add your Google Maps embed URL in <code>src/content/site.json</code> under{' '}
-                          <code>company.integrations.googleMapEmbedUrl</code>.
-                        </div>
-                      ) : (
-                        <button
-                          type="button"
-                          className="btn btn--primary"
-                          onClick={() => setMapLoaded(true)}
-                        >
-                          {content.mapCta}
-                        </button>
-                      )}
+              <div className="spec-card">
+                <div className="spec-row" style={{ gridTemplateColumns: '1fr' }}>
+                  <div>
+                    <div className="spec-row__term">Company</div>
+                    <div className="spec-row__val" style={{ marginTop: '4px' }}>{company.legalName}</div>
+                  </div>
+                </div>
+
+                <div className="spec-row" style={{ gridTemplateColumns: '1fr' }}>
+                  <div>
+                    <div className="spec-row__term">Location</div>
+                    <div className="spec-row__val" style={{ marginTop: '4px' }}>{company.location}</div>
+                  </div>
+                </div>
+
+                <div className="spec-row" style={{ gridTemplateColumns: '1fr auto' }}>
+                  <div>
+                    <div className="spec-row__term">Email</div>
+                    <div className="spec-row__val" style={{ marginTop: '4px' }}>
+                      <a href={`mailto:${company.email}`} className="text-link">
+                        {company.email}
+                      </a>
                     </div>
-                  </>
-                )}
+                  </div>
+                  <button type="button" className="btn btn--secondary btn--small" onClick={copyEmail}>
+                    {copied ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
+                    <span>{copied ? 'Copied' : 'Copy'}</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>

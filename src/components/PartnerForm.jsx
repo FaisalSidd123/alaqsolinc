@@ -93,31 +93,29 @@ export function PartnerForm({ variant = 'full', prefillMessage = '' }) {
     }
 
     setSubmitting(true);
+    const source = isFull ? 'partner' : 'suppliers';
+    const fields = { ...form };
+    delete fields.honeypot;
+    const { formEndpoint, web3formsAccessKey } = siteConfig.company.integrations;
     const payload = {
-      ...form,
-      source: isFull ? 'partner' : 'suppliers',
-      submittedAt: new Date().toISOString(),
-      recipient: siteConfig.company.emails.partners
+      access_key: web3formsAccessKey,
+      subject: `${isFull ? 'New brand partner inquiry' : 'New supplier inquiry'}: ${form.companyName.trim()}`,
+      from_name: 'alaqsolutioninc.com website',
+      replyto: form.workEmail.trim(),
+      form: isFull ? 'Become a Brand Partner (/partner)' : 'Wholesale Partner Information (/suppliers)',
+      ...fields,
+      submittedAt: new Date().toISOString()
     };
 
     try {
-      const endpoint = siteConfig.company.integrations.formEndpoint;
-      if (endpoint && !endpoint.startsWith('[')) {
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        if (!res.ok) {
-          throw new Error('Form endpoint returned an error.');
-        }
-      } else {
-        await new Promise((r) => setTimeout(r, 450));
-        try {
-          window.sessionStorage.setItem('alaq_last_inquiry', JSON.stringify(payload));
-        } catch {
-          // ignore
-        }
+      const res = await fetch(formEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const result = await res.json().catch(() => ({}));
+      if (!res.ok || result.success === false) {
+        throw new Error(result.message || 'Form endpoint returned an error.');
       }
 
       if (isFull) {
@@ -129,10 +127,10 @@ export function PartnerForm({ variant = 'full', prefillMessage = '' }) {
         });
       }
 
-      navigate('/thank-you', { state: { source: payload.source, company: form.companyName } });
+      navigate('/thank-you', { state: { source, company: form.companyName } });
     } catch {
       setSubmitError(
-        `Submission failed. Email ${siteConfig.company.emails.partners} directly and our team will reply promptly.`
+        `Submission failed. Email ${siteConfig.company.email} directly and our team will reply promptly.`
       );
       setSubmitting(false);
     }

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import pagesData from '../content/pages.json';
 import { CtaBand } from '../components/CtaBand';
+import { CheckIcon } from '../components/Icons';
 import { ResponsivePicture } from '../components/ResponsivePicture';
 import { SeoHead } from '../components/SeoHead';
 import { loadGsap, prefersReducedMotion } from '../utils/motion';
@@ -19,24 +20,6 @@ export function AboutPage() {
 
       ctx = gsap.context(() => {
         if (!reduced) {
-          gsap.utils.toArray('.clip-reveal').forEach((wrap) => {
-            const img = wrap.querySelector('img');
-            gsap.from(wrap, {
-              clipPath: 'inset(100% 0 0 0)',
-              duration: 0.95,
-              ease: 'expo.out',
-              scrollTrigger: { trigger: wrap, start: 'top 84%', once: true, markers: false }
-            });
-            if (img) {
-              gsap.from(img, {
-                scale: 1.15,
-                duration: 1.1,
-                ease: 'expo.out',
-                scrollTrigger: { trigger: wrap, start: 'top 84%', once: true, markers: false }
-              });
-            }
-          });
-
           const missionEl = rootRef.current.querySelector('.about-mission-ink');
           if (missionEl) {
             const split = new SplitText(missionEl, { type: 'words' });
@@ -52,23 +35,6 @@ export function AboutPage() {
                 markers: false
               }
             });
-          }
-
-          const stamp = rootRef.current.querySelector('.verified-stamp');
-          const recordCard = rootRef.current.querySelector('.record-doc-card');
-          if (stamp && recordCard) {
-            gsap.fromTo(
-              stamp,
-              { scale: 1.6, opacity: 0, rotation: -12 },
-              {
-                scale: 1,
-                opacity: 1,
-                rotation: -4,
-                duration: 0.4,
-                ease: 'power3.in',
-                scrollTrigger: { trigger: recordCard, start: 'top 75%', once: true, markers: false }
-              }
-            );
           }
         }
       }, rootRef);
@@ -148,76 +114,24 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* White Section: Founder Story (5/7 split) */}
+      {/* White Section: What We Do */}
       <section className="section surface-white">
         <div className="container">
-          <div className="grid-12" style={{ alignItems: 'start' }}>
+          <div className="grid-12">
             <div className="col-1-5">
-              <div className="photo-frame clip-reveal" style={{ aspectRatio: '3 / 4' }}>
-                <ResponsivePicture
-                  base={content.founder.image.base}
-                  alt={content.founder.image.alt}
-                  sizes="(max-width: 960px) 100vw, 35vw"
-                />
-              </div>
-              <div style={{ marginTop: '18px' }}>
-                <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: '1.125rem' }}>
-                  {content.founder.name}
-                </div>
-                <div className="type-small text-steel" style={{ marginTop: '4px' }}>
-                  {content.founder.title}
-                </div>
-                <a
-                  href={content.founder.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-link type-small"
-                  style={{ marginTop: '10px' }}
-                >
-                  LinkedIn profile
-                </a>
-              </div>
+              <h2>{content.whatWeDo.heading}</h2>
             </div>
-
             <div className="col-6-12">
-              {content.founder.paragraphs.map((p, idx) => (
-                <p key={idx}>{p}</p>
-              ))}
-
-              <blockquote
-                className="surface-ice"
-                style={{
-                  margin: '36px 0 0',
-                  padding: 'clamp(24px, 3vw, 36px)',
-                  borderRadius: 'var(--radius-card)'
-                }}
-              >
-                <span
-                  aria-hidden="true"
-                  style={{
-                    display: 'block',
-                    fontFamily: 'var(--font-display)',
-                    fontSize: '2.5rem',
-                    lineHeight: 0.8,
-                    color: 'var(--amber)',
-                    marginBottom: '10px'
-                  }}
-                >
-                  “
-                </span>
-                <p
-                  style={{
-                    margin: 0,
-                    fontFamily: 'var(--font-display)',
-                    fontWeight: 500,
-                    fontSize: 'clamp(1.25rem, 2vw, 1.75rem)',
-                    lineHeight: 1.3,
-                    color: 'var(--navy-harbor)'
-                  }}
-                >
-                  {content.founder.quote}
-                </p>
-              </blockquote>
+              <ul className="checklist-rows" style={{ marginTop: 0 }}>
+                {content.whatWeDo.items.map((item) => (
+                  <li key={item}>
+                    <span style={{ color: 'var(--verified-green)', marginTop: '3px', flexShrink: 0 }}>
+                      <CheckIcon size={16} />
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>
@@ -233,39 +147,6 @@ export function AboutPage() {
           >
             {content.mission.statement}
           </p>
-        </div>
-      </section>
-
-      {/* Ice Section: Company Record Document Card */}
-      <section className="section surface-ice">
-        <div className="container">
-          <div className="grid-12" style={{ alignItems: 'start' }}>
-            <div className="col-1-5">
-              <h2>{content.record.heading}</h2>
-              <p className="text-steel" style={{ marginTop: '12px' }}>
-                Corporate identification for brand onboarding and distributor credit departments.
-              </p>
-            </div>
-
-            <div className="col-6-12">
-              <div className="spec-card record-doc-card" style={{ position: 'relative' }}>
-                <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px 12px', marginBottom: '12px' }}>
-                  <span className="type-small text-steel">Registration summary</span>
-                  <span className="stamp-badge stamp-badge--green verified-stamp">Verified details</span>
-                </div>
-                <dl style={{ margin: 0 }}>
-                  {content.record.rows.map((row) => (
-                    <div key={row.term} className="spec-row spec-row--wide">
-                      <dt className="spec-row__term">{row.term}</dt>
-                      <dd className="spec-row__val" style={{ margin: 0 }}>
-                        {row.value}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 

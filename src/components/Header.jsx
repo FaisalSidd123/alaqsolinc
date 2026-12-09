@@ -181,10 +181,10 @@ export function Header() {
               {siteConfig.navigation.cta.label}
             </Link>
             <div className="mobile-drawer__meta">
-              <a href={`mailto:${siteConfig.company.emails.partners}`}>
-                {siteConfig.company.emails.partners}
+              <a href={`mailto:${siteConfig.company.email}`}>
+                {siteConfig.company.email}
               </a>
-              <span>{siteConfig.company.phone}</span>
+              <span>{siteConfig.company.location}</span>
             </div>
           </div>
         </div>
